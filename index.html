@@ -234,9 +234,11 @@ function voiceScore(v){const n=v.name||'',l=v.lang||'';
  return (/natural|neural|online|xiaoxiao|xiaoyi|yunxi|yunyang|yunjian|xiaochen/i.test(n)?8:0)+(/xiaoxiao/i.test(n)?2:0)+(/tingting|ting-ting|婷婷/i.test(n)?6:0)+(/google/i.test(n)?4:0)+(/microsoft/i.test(n)?2:0)+(/普通话|mandarin|mainland|中国大陆/i.test(n)?1:0)+(/^zh[-_](cn|hans)/i.test(l)?3:0)-(/^zh[-_](hk|tw)/i.test(l)?3:0)}
 async function pickVoice(){const vs=(await voiceList()).filter(v=>/^zh/i.test(v.lang));return vs.sort((a,b)=>voiceScore(b)-voiceScore(a))[0]||null}
 /* Giọng trình duyệt: tách đoạn CHỈ ở hết câu (。？！) hoặc xuống dòng/đổi lượt; dấu phẩy, đốn hiệu nằm trong cùng một câu.
-   Từ ngắn (<= 4 chữ Hán): tự thêm 。 nếu thiếu, rate 0.68. Câu dài (>= 5 chữ Hán): rate 0.72, nghỉ 100ms giữa hai câu.
+   Từ ngắn (<= 4 chữ Hán): tự thêm 。 nếu thiếu, rate 0.68 (iOS 0.52). Câu dài (>= 5 chữ Hán): rate 0.72 (iOS 0.58), nghỉ 100ms giữa hai câu.
    Bỏ nhãn tên nhân vật đầu dòng và các đoạn rỗng/chỉ có dấu câu để không cộng dồn hai lần nghỉ. */
-const RATE_SHORT=.68,RATE_LONG=.72,PAUSE_SENT=100;
+/* iOS (iPhone/iPad/iPod; iPad mới báo UA là Macintosh nên thêm điều kiện cảm ứng) có thang rate nhanh hơn Windows */
+const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const RATE_SHORT=isIOS?.52:.68,RATE_LONG=isIOS?.58:.72,PAUSE_SENT=100;
 const hanN=t=>(String(t).match(/[\u3400-\u9fff]/g)||[]).length;
 function splitChunks(t){return String(t).split(/\n+/).map(l=>l.replace(/^\s*[\u3400-\u9fffA-Za-z·、\s]{1,12}[：:]\s*/,'')).flatMap(l=>l.match(/[^。？！?!]+[。？！?!]*/g)||[]).map(s=>s.trim()).filter(s=>/[\u3400-\u9fffA-Za-z0-9]/.test(s)&&!/^[\u3400-\u9fffA-Za-z·、\s]{1,12}[：:]$/.test(s))}
 function speakChunk(s,v,rate){return new Promise(res=>{
