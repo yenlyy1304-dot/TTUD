@@ -233,18 +233,36 @@ function voiceList(){return new Promise(res=>{
 function voiceScore(v){const n=v.name||'',l=v.lang||'';
  return (/natural|neural|online|xiaoxiao|xiaoyi|yunxi|yunyang|yunjian|xiaochen/i.test(n)?8:0)+(/xiaoxiao/i.test(n)?2:0)+(/tingting|ting-ting|婷婷/i.test(n)?6:0)+(/google/i.test(n)?4:0)+(/microsoft/i.test(n)?2:0)+(/普通话|mandarin|mainland|中国大陆/i.test(n)?1:0)+(/^zh[-_](cn|hans)/i.test(l)?3:0)-(/^zh[-_](hk|tw)/i.test(l)?3:0)}
 async function pickVoice(){const vs=(await voiceList()).filter(v=>/^zh/i.test(v.lang));return vs.sort((a,b)=>voiceScore(b)-voiceScore(a))[0]||null}
-function speakSys(t){return new Promise(async res=>{
- if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return res();
- const v=await pickVoice(),u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.75;
+/* Giọng trình duyệt: tách đoạn CHỈ ở hết câu (。？！) hoặc xuống dòng/đổi lượt; dấu phẩy, đốn hiệu nằm trong cùng một câu.
+   Từ ngắn (<= 4 chữ Hán): tự thêm 。 nếu thiếu, rate 0.68. Câu dài (>= 5 chữ Hán): rate 0.72, nghỉ 100ms giữa hai câu.
+   Bỏ nhãn tên nhân vật đầu dòng và các đoạn rỗng/chỉ có dấu câu để không cộng dồn hai lần nghỉ. */
+const RATE_SHORT=.68,RATE_LONG=.72,PAUSE_SENT=100;
+const hanN=t=>(String(t).match(/[\u3400-\u9fff]/g)||[]).length;
+function splitChunks(t){return String(t).split(/\n+/).map(l=>l.replace(/^\s*[\u3400-\u9fffA-Za-z·、\s]{1,12}[：:]\s*/,'')).flatMap(l=>l.match(/[^。？！?!]+[。？！?!]*/g)||[]).map(s=>s.trim()).filter(s=>/[\u3400-\u9fffA-Za-z0-9]/.test(s)&&!/^[\u3400-\u9fffA-Za-z·、\s]{1,12}[：:]$/.test(s))}
+function speakChunk(s,v,rate){return new Promise(res=>{
+ const u=new SpeechSynthesisUtterance(s);u.lang='zh-CN';u.rate=rate;
  if(v){try{u.voice=v;u.lang=v.lang}catch(e){}}
  u.onend=u.onerror=()=>res();speechSynthesis.speak(u)})}
+async function speakSys(t,g){
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
+ const n=hanN(t),short=n>0&&n<=4,rate=short?RATE_SHORT:RATE_LONG;
+ let cs=splitChunks(t);if(short)cs=cs.map(c=>/[。？！?!]$/.test(c)?c:c+'。');
+ if(!cs.length)return;
+ const v=await pickVoice();
+ for(let i=0;i<cs.length;i++){
+  if(g!=GEN)return;
+  await speakChunk(cs[i],v,rate);
+  if(i+1<cs.length){await new Promise(r=>setTimeout(r,PAUSE_SENT));if(g!=GEN)return}}}
+/* Khoảng nghỉ chen vào hàng đợi đọc (dùng cho "Nghe tất cả" ở Bảng từ vựng) */
+function sayGap(ms){const g=GEN;QP=QP.then(()=>g==GEN?new Promise(r=>setTimeout(r,ms)):0);return QP}
+function sayAllVocab(){stopSay();V.forEach((v,i)=>{if(i)sayGap(400);say(v.h,1)})}
 /* Phát: có file thì phát file, không có (hoặc lỗi) thì đọc bằng giọng trình duyệt, im lặng chuyển đổi */
 async function speakOne(t,g,f){
  t=String(t).replace(/[~…]/g,'');if(!t.trim()||g!=GEN)return;
  if(f&&FOK.get(f)!==false){
   try{await playUrl(f);return}catch(e){if(g!=GEN)return}}
  if(g!=GEN)return;
- await speakSys(t)}
+ await speakSys(t,g)}
 function say(t,q,f){if(!q)stopSay();const g=GEN;QP=QP.then(()=>g==GEN?speakOne(t,g,f):0);return QP}
 function stopSay(keep){
  GEN++;QP=Promise.resolve();RDP=0;
@@ -270,7 +288,7 @@ function nav(){
  if(CUR!=k){CUR=k;({V,F,G,GA,GB,GC,RD,RP,LI,S,EX,PH}=d);FO=[...V];FI=0;RI=0;QK=0;GI=0;WI=0}
  ({home:hm,vocab:vc,flash:fc,vq:vz,gr:gm,gq:gv,read:rd,listen:li,write:wr,han:hn})[T]()}
 function hm(){const d=DATA[B+'.'+L];$('#view').innerHTML=`<div class="bn"><div class="bq">${BK[B]}</div><span class="bl">BÀI ${BN(B,L)}</span><h1 class="bh1">${d.tt}</h1><div class="bp">${d.py}</div><div class="bv">${d.vi.replace(/^Bài \d+: /,'')}</div></div><div class="hero gl"><h3>Mục tiêu bài học</h3><ul>${d.goals}</ul></div>`}
-function vc(){$('#view').innerHTML=`<div class="bar"><button class="b" onclick="V.forEach(v=>say(v.h,1))">▶ Nghe tất cả</button><button class="b o" onclick="stopSay()">■ Dừng</button></div>
+function vc(){$('#view').innerHTML=`<div class="bar"><button class="b" onclick="sayAllVocab()">▶ Nghe tất cả</button><button class="b o" onclick="stopSay()">■ Dừng</button></div>
 <div class="tw"><table><tr><th>STT<th>Chữ Hán<th>Phiên âm<th>Từ loại<th>Nghĩa<th>Cụm từ thường gặp<th>Nghe</tr>${V.map((v,i)=>`<tr><td>${v.n}<td class="h">${v.h}<td class="pinyin">${v.p}<td class="vt">${v.t||'—'}<td class="vm">${v.m}<td class="hc">${v.e||''}<td><button class="sp" onclick="say(V[${i}].h)">🔊</button></tr>`).join('')}</table></div>`}
 let FO=[],FI=0,FM='big';
 function cd(v){return `<div class="card" onclick="this.classList.toggle('f')"><div class="in"><div class="fr">${v.h}</div><div class="bk"><div class="p">${v.p}</div><div class="m">${v.m}</div><div class="t">${v.t||''}</div></div></div></div>`}
