@@ -190,6 +190,13 @@ td.vt,td.vm{font-size:19px;line-height:1.4}
 .ln .ct{flex:0 1 auto;min-width:0}
 .ln .rt .hint{margin-top:2px}
 @media(max-width:760px){.ln{grid-template-columns:88px 1fr;gap:10px;font-size:19px}.spk{width:88px;font-size:15px}}
+/* Bài khóa dạng đoạn văn: 1 cột liền mạch, thụt đầu dòng 2 chữ, pinyin ngay dưới chữ Hán */
+.ln.pa{display:block;text-indent:2em;padding:12px 8px;border-top:0;line-height:1.9}
+.ln.pa+.ln.pa{border-top:1px dashed var(--ln)}
+.ln.pa .tx{display:block}
+.ln.pa .ct{display:inline}
+.ln.pa .hint{margin:8px 0 0;line-height:1.7}
+@media(max-width:760px){.ln.pa{font-size:19px}}
 /* ===== Luyện đọc: thanh trình phát file mp3 bài khóa ===== */
 .ap{display:flex;align-items:center;gap:12px;max-width:780px;margin:0 0 14px;padding:10px 14px;background:linear-gradient(180deg,#fff,#fffaf3);border:1px solid var(--ln);border-left:4px solid var(--c);border-radius:12px}
 .ap .apl{flex:none;font-size:14px;font-weight:600;color:var(--mu)}
@@ -369,9 +376,10 @@ let RI=0;
 let BKR=Promise.resolve(false);
 const SPC=[['#fbe3dc','#a8261a'],['#e3eee6','#3f6b52'],['#f0e3ec','#85567a'],['#f6ecd2','#7a5b14'],['#e1ebf3','#3d5f7d'],['#dcefee','#2f6b68']];
 function rd(){stopSay();const d=RD[RI],p=RP[RI],sp={};let nc=0;
- const rows=d.L.split('\n').map((l,j)=>{const i=l.indexOf('：'),s=l.slice(0,i),t=l.slice(i+1);if(!(s in sp))sp[s]=s.includes('、')?-1:nc++;const c=sp[s]<0?['#efe7d9','#5e5346']:SPC[sp[s]%SPC.length];
+ const para=!!d.p;
+ const rows=d.L.split('\n').map((l,j)=>{if(para)return `<div class="ln pa" data-t="${l}" data-s=""><div class="rt"><div class="tx"><span class="ct">${l}</span></div><div class="hint py">${p[j]||''}</div></div></div>`;const i=l.indexOf('：'),s=l.slice(0,i),t=l.slice(i+1);if(!(s in sp))sp[s]=s.includes('、')?-1:nc++;const c=sp[s]<0?['#efe7d9','#5e5346']:SPC[sp[s]%SPC.length];
   return `<div class="ln" data-t="${t}" data-s="${s}"><span class="spk" style="--sb:${c[0]};--st:${c[1]}">${s.replace(/、/g,'、<wbr>')}</span><div class="rt"><div class="tx"><span class="ct">${t}</span></div><div class="hint py" style="margin:0">${p[j]||''}</div></div></div>`}).join('');
- $('#view').innerHTML=`<div class="bar">${RD.map((x,i)=>`<button class="b${i==RI?'':' o'}" onclick="RI=${i};rd()">${x.t}</button>`).join('')}<button class="b o" onclick="document.querySelector('.dl').classList.toggle('np')">Ẩn / hiện pinyin</button><button class="b" id="ra" onclick="readAll()">▶ Nghe toàn bộ bài khóa</button></div><div class="ap" id="bkw" style="display:none"><span class="apl">🎧 Âm thanh bài khóa</span><audio id="bkp" controls preload="metadata" onplay="stopSay(this);rdBtn()" onpause="rdBtn()" onended="rdBtn()"></audio></div><div class="dl">${rows}</div><div id="qz" class="qz"></div>`;
+ $('#view').innerHTML=`<div class="bar">${RD.map((x,i)=>`<button class="b${i==RI?'':' o'}" onclick="RI=${i};rd()">${x.t}</button>`).join('')}<button class="b o" onclick="document.querySelector('.dl').classList.toggle('np')">Ẩn / hiện pinyin</button><button class="b" id="ra" onclick="readAll()">▶ Nghe toàn bộ bài khóa</button></div><div class="ap" id="bkw" style="display:none"><span class="apl">🎧 Âm thanh bài khóa</span><audio id="bkp" controls preload="metadata" onplay="stopSay(this);rdBtn()" onpause="rdBtn()" onended="rdBtn()"></audio></div><div class="dl${para?' pdl':''}">${rows}</div><div id="qz" class="qz"></div>`;
  const bf=aDir()+'b'+aNum()+'.bk'+(RI+1)+'.mp3',pe=$('#bkp');pe.dataset.ok='';
  BKR=fileOk(bf).then(ok=>{const p=document.getElementById('bkp');if(!p||p!==pe)return ok;if(ok){p.src=bf;p.dataset.ok='1';$('#bkw').style.display='flex'}else p.dataset.ok='0';rdBtn();return ok});
  qz(d.Q.split('\n').map(s=>{const[q,a,x]=s.split('|'),o=sh([a,...x.split(',')]);return{q:`<span class="cn" style="font-size:22px">${q}</span>`,o,a:o.indexOf(a),e:a}}),rd)}
@@ -508,7 +516,167 @@ const HD={};`你|亻 nhân đứng (người)|Người 亻 đứng trước mặ
 口|口 khẩu (miệng)
 孩|子 tử (con)
 还|辶 sước (bước đi)
-哥|口 khẩu (miệng)`.split('\n').forEach(l=>{const[c,...r]=l.split('|');HD[c]=r.join('|')});
+哥|口 khẩu (miệng)
+肚|月 nhục (thịt, cơ thể)
+疼|疒 nạch (bệnh tật)
+吐|口 khẩu (miệng)
+力|力 lực (sức)
+气|气 khí (hơi)
+前|刂 đao (dao)
+天|大 đại (to)
+开|廾 củng (hai tay chắp)
+始|女 nữ (phụ nữ)
+后|口 khẩu (miệng)
+越|走 tẩu (chạy)
+发|又 hựu (bàn tay)
+烧|火 hỏa (lửa)
+量|里 lý (làng, dặm)
+温|氵 thủy (nước)
+得|彳 xích (bước chân)
+病|疒 nạch (bệnh tật)
+严|一 nhất (số một)
+重|里 lý (làng, dặm)
+手|手 thủ (tay)
+术|木 mộc (cây)
+药|艹 thảo (cỏ)
+行|行 hành (đi, hành động)
+比|比 tỷ (so sánh)
+较|车 xa (xe)
+难|又 hựu (bàn tay)
+受|又 hựu (bàn tay)
+牙|牙 nha (răng)
+鼻|鼻 tỵ (mũi)
+嗓|口 khẩu (miệng)
+脖|月 nhục (thịt, cơ thể)
+眼|目 mục (mắt)
+睛|目 mục (mắt)
+感|心 tâm (tim)
+冒|冂 quynh (khung)
+腰|月 nhục (thịt, cơ thể)
+胃|月 nhục (thịt, cơ thể)
+住|亻 nhân đứng (người)
+治|氵 thủy (nước)
+疗|疒 nạch (bệnh tật)
+夫|大 đại (to)
+棒|木 mộc (cây)
+恢|忄 tâm đứng (tim)
+复|夂 trĩ (đến sau)
+伤|亻 nhân đứng (người)
+只|口 khẩu (miệng)
+担|扌 thủ (tay)
+心|心 tâm (tim)
+看|目 mục (mắt)
+按|扌 thủ (tay)
+时|日 nhật (mặt trời)
+熬|灬 hỏa (lửa)
+夜|夕 tịch (buổi tối)
+改|攵 phộc (đánh nhẹ)
+惯|忄 tâm đứng (tim)
+应|广 nghiễm (mái nhà)
+该|讠 ngôn (lời nói)
+凉|冫 băng (nước đá)
+游|氵 thủy (nước)
+戏|戈 qua (giáo)
+像|亻 nhân đứng (người)
+关|八 bát (số tám)
+让|讠 ngôn (lời nói)
+动|力 lực (sức)
+跳|足 túc (chân)
+抽|扌 thủ (tay)
+烟|火 hỏa (lửa)
+酒|酉 dậu (rượu)
+希|巾 cân (khăn)
+望|月 nguyệt (trăng)
+瘦|疒 nạch (bệnh tật)
+减|氵 thủy (nước)
+肥|月 nhục (thịt, cơ thể)
+晕|日 nhật (mặt trời)
+方|方 phương (vuông)
+法|氵 thủy (nước)
+旅|方 phương (vuông)
+南|十 thập (mười)
+北|匕 chủy (cái thìa)
+听|口 khẩu (miệng)
+说|讠 ngôn (lời nói)
+冰|冫 băng (nước đá)
+灯|火 hỏa (lửa)
+风|风 phong (gió)
+景|日 nhật (mặt trời)
+美|羊 dương (con dê)
+阳|阝 phụ (gò đất)
+光|儿 nhân (người)
+海|氵 thủy (nước)
+沙|氵 thủy (nước)
+滩|氵 thủy (nước)
+假|亻 nhân đứng (người)
+期|月 nguyệt (trăng)
+长|长 trường (dài)
+春|日 nhật (mặt trời)
+节|艹 thảo (cỏ)
+准|冫 băng (nước đá)
+备|夂 trĩ (đến sau)
+跟|足 túc (chân)
+团|囗 vi (bao quanh)
+安|宀 miên (mái nhà)
+全|入 nhập (vào)
+由|田 điền (ruộng)
+决|冫 băng (nước đá)
+定|宀 miên (mái nhà)
+社|礻 kỳ (cúng tế)
+式|弋 dặc (cái cọc)
+订|讠 ngôn (lời nói)
+票|示 thị (cúng tế)
+宾|宀 miên (mái nhà)
+馆|饣 thực (ăn)
+选|辶 sước (bước đi)
+查|木 mộc (cây)
+地|土 thổ (đất)
+图|囗 vi (bao quanh)
+城|土 thổ (đất)
+市|巾 cân (khăn)
+懂|忄 tâm đứng (tim)
+小|小 tiểu (nhỏ)
+吃|口 khẩu (miệng)
+闹|门 môn (cửa)
+笑|竹 trúc (tre)
+话|讠 ngôn (lời nói)
+商|口 khẩu (miệng)
+负|贝 bối (vỏ sò, tiền)
+责|贝 bối (vỏ sò, tiền)
+硬|石 thạch (đá)
+座|广 nghiễm (mái nhà)
+软|车 xa (xe)
+卧|卜 bốc (bói)
+铺|钅 kim (kim loại)
+次|欠 khiếm (thiếu)
+出|凵 khảm (hố)
+极|木 mộc (cây)
+着|目 mục (mắt)
+急|心 tâm (tim)
+快|忄 tâm đứng (tim)
+捷|扌 thủ (tay)
+店|广 nghiễm (mái nhà)
+联|耳 nhĩ (tai)
+系|糸 mịch (sợi tơ)
+经|纟 mịch (sợi tơ)
+理|王 ngọc (ngọc)
+交|亠 đầu (nắp)
+通|辶 sước (bước đi)
+十|十 thập (mười)
+星|日 nhật (mặt trời)
+外|夕 tịch (buổi tối)
+要|西 tây (phía Tây)
+求|水 thủy (nước)
+错|钅 kim (kim loại)
+玩|王 ngọc (ngọc)
+边|辶 sước (bước đi)
+单|八 bát (số tám)
+间|门 môn (cửa)
+双|又 hựu (bàn tay)
+干|干 can (khô)
+净|冫 băng (nước đá)
+离|亠 đầu (nắp)
+中|丨 cổn (nét sổ)`.split('\n').forEach(l=>{const[c,...r]=l.split('|');HD[c]=r.join('|')});
 
 let WL=[];
 function hn(){WL=V.filter((v,i)=>EX[v.h]&&V.findIndex(x=>x.h==v.h)==i);$('#view').innerHTML=`<div class="wg">${WL.map((v,i)=>`<button class="wt" onclick="op(${i})"><span class="wh${v.h.length>2?' s':''}">${v.h}</span><span class="wp">${v.p}</span></button>`).join('')}</div><div id="md"></div>`}
@@ -630,7 +798,7 @@ const GC=`我姓李。|你姓什么？
 我不是老师，我是学生。|你是老师吗？
 是，我也是新生。|你也是新生吧？
 阿里来自肯尼亚。|阿里是哪国人？`.split('\n');
-const RD=[{t:'Hội thoại 1',L:`马克：你好！
+const RD=[{t:'Bài khóa 1',L:`马克：你好！
 金志英：你好！
 马克：你是老师吗？
 金志英：我不是老师，我是学生。我叫金志英，是新生。你也是新生吧？你叫什么名字？
@@ -641,7 +809,7 @@ const RD=[{t:'Hội thoại 1',L:`马克：你好！
 马克是新生吗？|是，他是新生|不是，他是老师,他不是学生,不知道
 李悦是＿＿。|老师|学生,新生,同学
 金志英和马克都是＿＿。|新生|老师,同屋,美国人`},
-{t:'Hội thoại 2',L:`马克：她是我的新朋友，叫莉莉。
+{t:'Bài khóa 2',L:`马克：她是我的新朋友，叫莉莉。
 杰希：你好，我叫杰希，是马克的同学。
 阿里：我叫阿里，是马克的同屋。
 马克：杰希和阿里都是我的好朋友。
@@ -824,7 +992,7 @@ const GC=`我是医生。|你做什么工作？
 我今年二十岁。|你今年多大？
 他是我的爷爷。|他是谁？
 我有两个姐姐。|你有几个姐姐？`.split('\n');
-const RD=[{t:'Hội thoại 1',L:`金志英：师傅好！天南大学！
+const RD=[{t:'Bài khóa 1',L:`金志英：师傅好！天南大学！
 司机：好的。你是留学生吧？学什么专业？
 金志英：对，我是韩国人，在天南大学学习汉语。
 司机：韩国？我有一个女儿、两个儿子，他们都在韩国工作。
@@ -836,7 +1004,7 @@ const RD=[{t:'Hội thoại 1',L:`金志英：师傅好！天南大学！
 司机有几个孩子？|三个|两个,一个,四个
 司机的女儿做什么工作？|医生|司机,老师,学生
 司机的儿子在＿＿工作。|公司|医院,天南大学,中国`},
-{t:'Hội thoại 2',L:`阿里：他们都是谁？
+{t:'Bài khóa 2',L:`阿里：他们都是谁？
 平田：他们都是我的家人。
 阿里：这是你的父母和爷爷吗？你爷爷多大年纪了？
 平田：八十二了。
@@ -1168,6 +1336,922 @@ DATA['0.1'].PH=phd(`张师傅|Zhāng shīfu|bác Trương
 三个哥哥|sān gè gēge|ba anh trai
 一个哥哥|yí gè gēge|một anh trai
 我的哥哥|wǒ de gēge|anh trai của tôi`);
+DATA['2.2']=(()=>{
+const V=`1|肚子|dùzi|danh.|bụng|肚子饿；肚子疼；拉肚子
+2|疼|téng|tính.|đau|肚子疼；头疼；不太疼
+3|吐|tù|động.|nôn, ói|想吐；吐出来；不想吐
+4|力气|lìqi|danh.|sức lực|没有力气；力气很大；力气不大
+5|前天|qiántiān|danh.|hôm kia, hôm trước|前天早上；前天晚上；前天下午
+6|开始|kāishǐ|danh.|ban đầu, bắt đầu|开始的时候；开始不认识；开始有点儿疼
+7|后来|hòulái|danh.|sau đó, sau này|后来又看了一次；后来越来越好；后来慢慢好了
+8|越来越|yuè lái yuè||càng ngày càng|越来越疼；越来越喜欢；越来越好
+9|发烧|fāshāo|động.|sốt, phát sốt|发高烧；发低烧；发烧了
+10|量|liáng|động.|đo lường, đo|量一量；量身高；量体温
+11|体温|tǐwēn|danh.|nhiệt độ cơ thể|量体温；体温有点儿高；体温很高
+12|得病|débìng|động.|bị bệnh, mắc bệnh|他得病了；得了什么病；得了感冒
+12|得|dé|động.|có được, đạt được|得第一；得了病；没得病
+12|病|bìng|danh.|bệnh|什么病；他的病好了；看病
+12|病|bìng|động.|bị ốm, bị bệnh|病了；病了三天；病得很重
+13|严重|yánzhòng|tính.|nặng, nghiêm trọng|不太严重；比较严重；很严重
+14|手术|shǒushù|danh.|phẫu thuật, mổ|小手术；做手术；做一个手术
+15|药|yào|danh.|thuốc|喝药；吃药；买药
+16|行|xíng|tính.|được, OK|行吗；不行；行不行
+17|比较|bǐjiào|phó.|khá, tương đối|比较疼；比较严重；比较好
+18|难受|nánshòu|tính.|khó chịu|很难受；觉得难受；不难受
+19|牙|yá|danh.|răng|牙疼；看牙；刷牙
+20|鼻子|bízi|danh.|mũi|鼻子有点儿不舒服；鼻子疼；鼻子不通
+21|嗓子|sǎngzi|danh.|cổ họng|嗓子很难受；嗓子疼；嗓子不舒服
+22|脖子|bózi|danh.|cổ|脖子疼；脖子不舒服；脖子有点儿疼
+23|眼睛|yǎnjing|danh.|mắt|眼睛需要休息；眼睛疼；眼睛不舒服
+24|感冒|gǎnmào|động.|cảm, cảm cúm|感冒了；得感冒；感冒药
+25|腰|yāo|danh.|lưng, eo|腰不舒服；腰疼；腰很疼
+26|胃|wèi|danh.|dạ dày, bao tử|胃疼；胃不舒服；胃炎
+27|住院|zhùyuàn|động.|nằm viện, nhập viện|住院了；住三天院；要住院
+28|治疗|zhìliáo|động.|chữa trị|治疗阑尾炎；住院治疗；治疗感冒
+29|大夫|dàifu|danh.|bác sĩ|一位大夫；女大夫；看大夫
+30|棒|bàng|tính.|giỏi, xịn|太棒了；很棒；身体很棒
+31|恢复|huīfù|động.|hồi phục|恢复健康；恢复得不错；很快恢复
+32|伤口|shāngkǒu|danh.|vết thương|伤口很疼；伤口不太疼；伤口好了
+33|只是|zhǐshì|liên.|chỉ là|只是还有点儿疼；只是没有时间；只是有点儿累
+34|担心|dānxīn|động.|lo lắng, lo|担心考试；别担心；很担心
+35|看|kàn|động.|thăm, thăm hỏi|看病人；看朋友；去医院看他
+36|好好|hǎohǎo|phó.|tốt|好好休息；好好吃药；好好学习
+37|按时|ànshí|phó.|đúng giờ|按时吃药；按时上课；按时睡觉
+38|熬夜|áoyè|động.|thức khuya|少熬夜；别熬夜；经常熬夜
+39|改|gǎi|động.|sửa, sửa đổi|改一改；有问题就改；改名字
+40|习惯|xíguàn|danh.|thói quen|生活习惯；学习习惯；好习惯
+41|应该|yīnggāi|động.|nên|应该多休息；应该去医院；不应该
+42|凉|liáng|tính.|lạnh, mát|凉的饮料；吃凉的；很凉
+43|游戏|yóuxì|danh.|trò chơi, game|玩儿游戏；电脑游戏；手机游戏
+44|像|xiàng|động.|giống|像朋友一样；像妈妈；很像
+45|关心|guānxīn|động.|quan tâm|关心家人；关心朋友；很关心
+46|让|ràng|động.|làm cho, khiến cho|让人高兴；让我感动；让他休息
+47|感动|gǎndòng|tính.|cảm động|非常感动；很感动；让我感动
+48|那时|nà shí||lúc đó|那时的同学；到那时；那时的我
+49|跳|tiào|động.|nhảy|跳舞；跑跑跳跳；跳高
+50|抽烟|chōuyān|động.|hút thuốc|爱抽烟；经常抽烟；别抽烟
+51|酒|jiǔ|danh.|rượu|喝酒；啤酒；白酒
+52|希望|xīwàng|động.|hy vọng|希望你快乐；希望你健康；不希望
+53|瘦|shòu|tính.|gầy|比较瘦；很瘦；太瘦了
+54|减肥|jiǎnféi|động.|giảm cân|想减肥；在减肥；不减肥
+55|只|zhǐ|phó.|chỉ|只吃水果；只喝水；只有一个
+56|晕|yūn|tính.|chóng mặt|头晕；很晕；有点儿晕
+57|方法|fāngfǎ|danh.|phương pháp, cách thức|减肥的方法；好方法；学习方法`.split('\n').map(l=>{const[n,h,p,t,m,e]=l.split('|');return{n,h,p,t,m,e}});
+const F=`我肚子＿＿，很想吐。|疼|病,烧,累|Tôi đau bụng, rất muốn nôn.
+他很累，没有＿＿。|力气|比较,按时,好好|Anh ấy rất mệt, không còn chút sức lực nào.
+他开始只是有点儿疼，＿＿越来越疼。|后来|比较,按时,应该|Lúc đầu anh ấy chỉ hơi đau, sau đó càng ngày càng đau.
+他的朋友都很＿＿他，跑到医院来看他。|担心|应该,比较,恢复|Bạn bè anh ấy đều rất lo cho anh ấy, chạy đến bệnh viện thăm anh ấy.
+医生给我量了＿＿，三十八度三。|体温|手术,感冒,方法|Bác sĩ đo nhiệt độ cho tôi, 38,3 độ.
+这个病不太＿＿，吃药就行。|严重|治疗,恢复,住院|Bệnh này không nặng lắm, uống thuốc là được.
+他得了急性阑尾炎，要做一个小＿＿。|手术|药,病,伤口|Anh ấy bị viêm ruột thừa cấp tính, phải làm một ca tiểu phẫu.
+你感冒了，应该多喝水，按时吃＿＿。|药|手术,游戏,伤口|Bạn bị cảm, nên uống nhiều nước, uống thuốc đúng giờ.
+你要＿＿休息，按时吃药。|好好|比较,只是,越来越|Bạn phải nghỉ ngơi cho tốt, uống thuốc đúng giờ.
+我很快就会＿＿健康的。|恢复|熬夜,抽烟,希望|Tôi sẽ nhanh chóng hồi phục sức khỏe.
+你睡觉太晚了，别再＿＿了。|熬夜|抽烟,跳,吐|Bạn đi ngủ quá muộn, đừng thức khuya nữa.
+医生说我应该少＿＿烟，少喝酒。|抽|吃,玩,看|Bác sĩ nói tôi nên hút ít thuốc, uống ít rượu.
+他们＿＿家人一样关心我，我很感动。|像|是,让,比|Họ quan tâm tôi như người nhà, tôi rất cảm động.
+他们的关心＿＿我很感动。|让|像,按,改|Sự quan tâm của họ khiến tôi rất cảm động.
+她想＿＿，要多运动，不要只吃水果。|减肥|恢复,治疗,感动|Cô ấy muốn giảm cân, cần vận động nhiều, đừng chỉ ăn trái cây.
+她的减肥＿＿不太好，会头晕。|方法|比较,按时,只是|Cách giảm cân của cô ấy không tốt lắm, sẽ bị chóng mặt.`.split('\n');
+const G=[
+['……怎么了？','[人 / 事物] + 怎么了？','Hỏi về một hiện tượng bất thường: thấy ai đó có vẻ không bình thường (mệt, đau, buồn, giận…) thì hỏi 怎么了. Người được hỏi trả lời bằng cách nói rõ tình trạng của mình.','你怎么了？|Nǐ zěnme le?|Bạn bị sao vậy?;;我太累了。|Wǒ tài lèi le.|Tôi mệt quá.;;马克怎么了？|Mǎkè zěnme le?|Mark bị sao vậy?;;他肚子疼。|Tā dùzi téng.|Anh ấy đau bụng.','怎么了 đã là câu hỏi nên không thêm 吗 (không nói 你怎么了吗). Đừng nhầm với 怎么样: 怎么样 hỏi nhận xét chung (“thế nào”), còn 怎么了 hỏi khi thấy có chuyện bất thường (“bị sao vậy”). Cuối câu phải có 了.'],
+['[身体部位] + 疼 / 难受 / 不舒服','[身体部位] + 疼 / 难受 / 不舒服 ； 你哪儿不舒服？','Miêu tả tình trạng bệnh: nói bộ phận cơ thể trước, rồi đến 疼 (đau), 难受 (khó chịu) hoặc 不舒服 (không khỏe). Hỏi chỗ nào không khỏe: 你哪儿不舒服？','我头疼。|Wǒ tóu téng.|Tôi đau đầu.;;你哪儿不舒服？|Nǐ nǎr bù shūfu?|Bạn không khỏe ở chỗ nào?;;我肚子疼。|Wǒ dùzi téng.|Tôi đau bụng.;;我嗓子很难受。|Wǒ sǎngzi hěn nánshòu.|Cổ họng tôi rất khó chịu.;;他的腰不舒服。|Tā de yāo bù shūfu.|Lưng anh ấy không khỏe.','Tiếng Việt nói “đau đầu” (đau trước, bộ phận sau), nhưng tiếng Trung bộ phận cơ thể đứng TRƯỚC: 头疼, không nói 疼头. 哪儿 đã là từ để hỏi nên không thêm 吗. Có thể thêm 很 hoặc 有点儿 trước 疼 / 难受 / 不舒服: 我头有点儿疼.'],
+['开始……，后来……','开始 + [tình huống ban đầu]，后来 + [tình huống về sau]','Tường thuật trạng thái ban đầu và sự phát triển về sau của một việc đã xảy ra. 开始 = lúc đầu, 后来 = sau đó.','我们开始不认识，后来慢慢地成了好朋友。|Wǒmen kāishǐ bú rènshi, hòulái mànmàn de chéngle hǎo péngyou.|Lúc đầu chúng tôi không quen nhau, sau đó dần dần trở thành bạn tốt.;;开始我的汉语不太好，后来越来越好了。|Kāishǐ wǒ de Hànyǔ bú tài hǎo, hòulái yuè lái yuè hǎo le.|Lúc đầu tiếng Trung của tôi không tốt lắm, sau đó càng ngày càng tốt.;;开始有点儿疼，后来越来越疼。|Kāishǐ yǒudiǎnr téng, hòulái yuè lái yuè téng.|Lúc đầu hơi đau, sau đó càng ngày càng đau.','后来 chỉ dùng để kể việc đã xảy ra trong quá khứ, không dùng cho tương lai. Nói về tương lai phải dùng 以后: 你以后别熬夜了. Người Việt hay dùng lẫn “sau này / sau đó” nên nhầm 以后 với 后来.'],
+['越来越 + Adj / V[心理]','越来越 + Adj / V[tâm lý]','Miêu tả mức độ của một tình trạng thay đổi (tăng dần) theo thời gian, cuối câu thường có 了. V[tâm lý] là động từ chỉ tâm lý như 喜欢, 担心, 关心.','来中国以后，我的汉语越来越好了。|Lái Zhōngguó yǐhòu, wǒ de Hànyǔ yuè lái yuè hǎo le.|Từ khi đến Trung Quốc, tiếng Trung của tôi càng ngày càng tốt.;;我越来越喜欢吃辣的了。|Wǒ yuè lái yuè xǐhuan chī là de le.|Tôi càng ngày càng thích ăn cay.;;头越来越疼了。|Tóu yuè lái yuè téng le.|Đầu càng ngày càng đau.;;天气越来越冷了。|Tiānqì yuè lái yuè lěng le.|Thời tiết càng ngày càng lạnh.','Không thêm 很 / 非常 sau 越来越 (không nói 越来越很好). 越来越 chỉ đi với tính từ hoặc động từ tâm lý, không đi với động từ hành động thông thường (không nói 越来越吃).'],
+['……(严)重吗？ / 副 + (严)重','……(严)重吗？ ； 副 + (严)重','Hỏi và nói mức độ bệnh. Hỏi bằng ……(严)重吗？ Trả lời bằng phó từ chỉ mức độ + (严)重: 不太严重 (không nặng lắm), 比较严重 (khá nặng), 很严重 (rất nặng). Khi nói về bệnh có thể rút gọn 严重 thành 重.','你的感冒严重吗？|Nǐ de gǎnmào yánzhòng ma?|Bệnh cảm của bạn có nặng không?;;不太严重。|Bú tài yánzhòng.|Không nặng lắm.;;他病得很重，去医院看看吧。|Tā bìng de hěn zhòng, qù yīyuàn kànkan ba.|Anh ấy bệnh rất nặng, đến bệnh viện khám đi.;;我觉得不太严重。|Wǒ juéde bú tài yánzhòng.|Tôi thấy không nặng lắm.','Phủ định mức độ nói 不太严重, không nói 不很严重. 严重 là tính từ nên làm vị ngữ trực tiếp, không thêm 是 (không nói 他的病是很严重). Khi rút gọn dùng 重, không dùng 严 một mình (không nói 很严).'],
+['比较 + Adj','比较 + Adj','比较 là phó từ chỉ mức độ “khá, tương đối”: cao hơn mức bình thường nhưng chưa bằng 很 / 非常. Thứ tự mức độ: 有点儿 < 比较 < 很 < 非常.','这儿比较疼。|Zhèr bǐjiào téng.|Chỗ này khá đau.;;他的感冒比较严重。|Tā de gǎnmào bǐjiào yánzhòng.|Bệnh cảm của anh ấy khá nặng.;;这个超市的东西比较便宜。|Zhège chāoshì de dōngxi bǐjiào piányi.|Đồ ở siêu thị này khá rẻ.;;做手术比较好。|Zuò shǒushù bǐjiào hǎo.|Làm phẫu thuật thì khá tốt.','比较 ở đây KHÔNG phải câu so sánh. So sánh hai người hai vật dùng 比: 我比他高. Không nói 我比较他高.'],
+['好点儿了（吗？）','……好点儿了（吗）？ ； 好点儿了。/ 好多了。','Hỏi hoặc nói bệnh tình có chuyển biến tốt hơn không. 好点儿了 = đỡ hơn một chút, 好多了 = đỡ nhiều rồi. 了 cho thấy tình trạng đã thay đổi so với trước.','你的感冒好点儿了吗？|Nǐ de gǎnmào hǎo diǎnr le ma?|Bệnh cảm của bạn đỡ hơn chưa?;;好点儿了。|Hǎo diǎnr le.|Đỡ hơn rồi.;;好多了，谢谢你。|Hǎo duō le, xièxie nǐ.|Đỡ nhiều rồi, cảm ơn bạn.;;第二天就好点儿了。|Dì-èr tiān jiù hǎo diǎnr le.|Hôm sau đã đỡ hơn rồi.','Phân biệt: 好点儿了 (đỡ hơn), 好多了 (đỡ nhiều), 好了 (khỏi hẳn). Không thêm 很 trước 好点儿. Không dùng 你好吗？ để hỏi bệnh đã đỡ chưa, vì 你好吗？ chỉ hỏi thăm sức khỏe chung.'],
+['[某情况]，只是 + [相对的情况]','[tình huống chính]，只是 + [tình huống bổ sung]','只是 biểu thị chuyển ý nhẹ, đặt ở vế sau. Vế trước là nội dung chính, vế sau bổ sung một điểm còn khác biệt nhỏ, thường là điều chưa như mong muốn.','马克身体恢复得不错，只是还不能下床。|Mǎkè shēntǐ huīfù de búcuò, zhǐshì hái bù néng xià chuáng.|Sức khỏe Mark hồi phục khá tốt, chỉ là vẫn chưa thể xuống giường.;;李老师也很想来看看马克，只是没有时间。|Lǐ lǎoshī yě hěn xiǎng lái kànkan Mǎkè, zhǐshì méiyǒu shíjiān.|Thầy Lý cũng rất muốn đến thăm Mark, chỉ là không có thời gian.;;我很高兴，只是有点儿累。|Wǒ hěn gāoxìng, zhǐshì yǒudiǎnr lèi.|Tôi rất vui, chỉ là hơi mệt.','Đây là 只是 (liên từ, chuyển ý nhẹ), khác với 只 (phó từ “chỉ”, đứng trước động từ: 只吃水果). Chuyển ý mạnh hơn thì dùng 可是. Vế sau của 只是 thường nhẹ, không phủ định hoàn toàn vế trước.'],
+['能 + V (+N)','能 + V (+N) ； 不能 + V (+N)','Biểu thị có khả năng hoặc điều kiện để làm một việc (sức khỏe, thể lực, sức ăn uống, khả năng chịu cay…). Khả năng này có thể mất đi và cũng có thể hồi phục.','我能说汉语。|Wǒ néng shuō Hànyǔ.|Tôi có thể nói tiếng Trung.;;他不能吃辣的。|Tā bù néng chī là de.|Anh ấy không ăn cay được.;;明天你能来上课吗？|Míngtiān nǐ néng lái shàngkè ma?|Ngày mai bạn đến lớp được không?;;他还不能下床。|Tā hái bù néng xià chuáng.|Anh ấy vẫn chưa thể xuống giường.;;这个孩子一岁就会说话了。|Zhège háizi yí suì jiù huì shuōhuà le.|Đứa bé này mới một tuổi đã biết nói.','能 và 会 đều chỉ khả năng nhưng khác nhau: 会 là kỹ năng học mà có (会说汉语), còn 能 là khả năng hoặc điều kiện để làm (sức khỏe, hoàn cảnh). Đau họng tạm thời không nói được thì dùng 不能说话, không dùng 不会说话. Trả lời câu hỏi có 能 bằng 能 hoặc 不能.'],
+['应该 + V (+N)','应该 + V (+N) ； 不应该 + V (+N)','Dùng để khuyên người khác làm việc phù hợp, “nên”. Phủ định là 不应该 (không nên).','你应该先做作业再玩儿。|Nǐ yīnggāi xiān zuò zuòyè zài wánr.|Bạn nên làm bài tập trước rồi hãy chơi.;;你应该多听听中文歌。|Nǐ yīnggāi duō tīngting Zhōngwén gē.|Bạn nên nghe nhiều nhạc tiếng Trung.;;你应该少吃辣的。|Nǐ yīnggāi shǎo chī là de.|Bạn nên ăn ít cay thôi.;;你不应该熬夜。|Nǐ bù yīnggāi áoyè.|Bạn không nên thức khuya.','应该 đứng sau chủ ngữ, trước động từ. Phủ định dùng 不应该, không dùng 没应该. 应该 là lời khuyên nhẹ nhàng về điều hợp lý nên làm.'],
+['多 / 少 + V (+N)','多 + V (+N) ； 少 + V (+N)','Khuyên người khác làm việc gì nhiều hơn (多) hoặc ít lại (少). Thường kết hợp với 应该.','你感冒了，应该多喝水、多吃水果。|Nǐ gǎnmào le, yīnggāi duō hē shuǐ, duō chī shuǐguǒ.|Bạn bị cảm rồi, nên uống nhiều nước, ăn nhiều trái cây.;;医生说我应该少喝酒、少抽烟。|Yīshēng shuō wǒ yīnggāi shǎo hē jiǔ, shǎo chōuyān.|Bác sĩ nói tôi nên uống ít rượu, hút ít thuốc.;;你多运动运动，少熬夜。|Nǐ duō yùndòng yùndòng, shǎo áoyè.|Bạn vận động nhiều hơn, bớt thức khuya.','Tiếng Việt nói “ăn nhiều, uống ít” (nhiều / ít đứng sau), nhưng tiếng Trung 多 / 少 đứng TRƯỚC động từ: 多吃, 少喝; không nói 吃多水果. 少喝酒 nghĩa là uống ít lại, khác với 别喝酒 (đừng uống).']];
+const GA=`你＿＿了？哪儿不舒服？|怎么|什么,为什么,多少|Hỏi về hiện tượng bất thường.
+我头＿＿，想休息一下。|疼|病,烧,吐|Bộ phận cơ thể + 疼.
+他＿＿只是有点儿疼，后来越来越疼。|开始|后来,比较,应该|Cặp đi với 后来 là 开始.
+我来中国以后，汉语＿＿好了。|越来越|只是,按时,好好|Mức độ tăng dần theo thời gian.
+他的病不太＿＿，别担心。|严重|开始,应该,比较|Hỏi và nói mức độ bệnh.
+做手术＿＿好，吃药不行。|比较|越来越,只是,后来|Phó từ mức độ “khá, tương đối”.
+你的感冒好＿＿了吗？|点儿|个,口,岁|Hỏi bệnh có đỡ hơn không.
+他恢复得不错，＿＿还不能下床。|只是|越来越,比较,后来|Bổ sung một điểm chưa như mong muốn.
+你嗓子疼，应该＿＿喝水，少喝凉的。|多|很,太,最|Khuyên làm nhiều hơn.
+他今天嗓子疼，不＿＿说话。|能|会,越来越,开始|Tạm thời không nói được do bệnh nên dùng 能.
+你头疼、嗓子疼，还发烧，＿＿去医院。|应该|越来越,只是,开始|Lời khuyên: nên đến bệnh viện.
+马克恢复得很快，明天就＿＿来上课了。|能|比较,只是,越来越|Có điều kiện để đến lớp.`.split('\n');
+const GB=`我头疼。|Đúng|Đúng: bộ phận cơ thể đứng trước 疼.
+我疼头。|Sai|Phải nói 我头疼. Khác tiếng Việt “đau đầu”, bộ phận cơ thể đứng TRƯỚC 疼.
+你怎么了吗？|Sai|怎么了 đã là câu hỏi nên bỏ 吗: 你怎么了？
+他的病不很严重。|Sai|Phủ định mức độ nói 不太严重, không nói 不很严重.
+我的汉语越来越好了。|Đúng|Đúng: 越来越 + Adj, cuối câu thường có 了.
+她越来越很高兴。|Sai|Không dùng 很 cùng với 越来越: 她越来越高兴.
+开始我不认识他，以后我们成了好朋友。|Sai|Kể việc đã xảy ra phải dùng 后来: 开始……，后来……. 以后 dùng cho tương lai.
+你的感冒好点儿了吗？|Đúng|Đúng: hỏi bệnh có đỡ hơn không.
+我比较他高。|Sai|比较 là phó từ “khá”, không dùng để so sánh hai người. Nói 我比他高 hoặc 我比较高.
+你应该吃多水果。|Sai|多 và 少 đứng trước động từ: 你应该多吃水果.
+他今天嗓子疼，不会说话。|Sai|Do bệnh tạm thời không nói được nên dùng 不能说话. 会 chỉ kỹ năng đã học.
+马克恢复得不错，只是还不能下床。|Đúng|Đúng: 只是 chuyển ý nhẹ, 还 đứng trước 不能.
+你不应该熬夜。|Đúng|Đúng: phủ định của 应该 là 不应该.
+你应该多喝水，少吃辣的。|Đúng|Đúng: 多 / 少 đứng trước động từ.`.split('\n');
+const GC=`我肚子疼，很想吐。|你怎么了？
+不太严重。|他的病严重吗？
+好点儿了，谢谢。|你的嗓子好点儿了吗？
+前天早上。|什么时候开始的？
+三十八度三。|你的体温是多少度？
+做手术比较好，就是个小手术。|我是不是要做手术？
+你应该去医院，多喝水，多休息。|我头疼，嗓子疼，还发烧，怎么办？`.split('\n');
+const RD=[{t:'Bài khóa 1',L:`马克：医生，您好。
+医生：你好！怎么了？哪儿不舒服？
+马克：我肚子疼，很想吐，也没有力气。
+医生：什么时候开始的？
+马克：前天早上。
+医生：是这儿疼吗？
+马克：对对对！开始只是有点儿疼，后来越来越疼。
+医生：发烧吗？刚才量体温了吧？多少度？
+马克：量了，38.3度。医生，我得了什么病？严重吗？
+医生：不太严重，是急性阑尾炎。
+马克：啊？那是不是要做手术？吃药行吗？
+医生：做手术比较好，就是个小手术，半个小时到一个小时就做好了。
+马克：哦，好吧。谢谢医生。`,Q:`马克为什么来看医生？|他肚子疼|他头疼,他牙疼,他眼睛不舒服
+马克的病是什么时候开始的？|前天早上|昨天早上,前天晚上,今天早上
+马克的病开始的时候怎么样？|只是有点儿疼|很疼,不疼,发高烧
+后来马克的病怎么样了？|越来越疼|越来越好,不疼了,好了
+马克的体温是多少度？|38.3度|36.3度,39.9度,38.9度
+马克得了什么病？|急性阑尾炎|感冒,胃炎,鼻炎
+医生觉得怎么治比较好？|做手术|吃药,喝水,在家休息
+手术要做多长时间？|半个小时到一个小时|十分钟,两个小时,一天`},
+{t:'Bài khóa 2',p:1,L:`马克得了阑尾炎，这几天在医院住院治疗。大夫给他做了手术，他身体很棒，恢复得不错，第二天就好点儿了，伤口也不太疼了，只是还不能下床。他的几个好朋友都担心他，跑到医院来看他。阿里说：“你要好好休息，按时吃药！”杰希说：“你以后别再熬夜了，要改一改不健康的生活习惯。”莉莉说：“你应该少吃凉的、辣的，少玩儿游戏，多运动运动。”三个好朋友像妈妈一样的关心，让马克好感动啊！马克告诉三个朋友：“放心吧，三个小大夫！我很快就会恢复健康的。到那时，我们又可以一起上课，一起跑跳，一起开心快乐了！”`,Q:`马克这几天在医院做什么？|住院治疗|上课,工作,打篮球
+马克现在身体怎么样了？|恢复得不错，只是还不能下床|伤口越来越疼,已经能下床了,还没有做手术
+阿里让马克做什么？|好好休息，按时吃药|多运动运动,少吃辣的,少玩儿游戏
+谁让马克改一改不健康的生活习惯？|杰希|阿里,莉莉,大夫
+莉莉让马克少玩儿什么？|游戏|篮球,足球,手机
+三个好朋友为什么让马克很感动？|他们像妈妈一样关心他|他们给他做了手术,他们请他吃饭,他们和他一起住院
+马克觉得很快他就会怎么样？|恢复健康|越来越疼,又发烧,不能上课
+到那时，他们又可以一起做什么？|一起上课，一起跑跳|一起住院，一起吃药,一起熬夜，一起玩游戏,一起做手术，一起休息`}];
+const RP=[`Yīshēng, nín hǎo.
+Nǐ hǎo! Zěnme le? Nǎr bù shūfu?
+Wǒ dùzi téng, hěn xiǎng tù, yě méiyǒu lìqi.
+Shénme shíhou kāishǐ de?
+Qiántiān zǎoshang.
+Shì zhèr téng ma?
+Duì duì duì! Kāishǐ zhǐshì yǒudiǎnr téng, hòulái yuè lái yuè téng.
+Fāshāo ma? Gāngcái liáng tǐwēn le ba? Duōshao dù?
+Liáng le, sānshíbā diǎn sān dù. Yīshēng, wǒ déle shénme bìng? Yánzhòng ma?
+Bú tài yánzhòng, shì jíxìng lánwěiyán.
+Á? Nà shì bu shì yào zuò shǒushù? Chī yào xíng ma?
+Zuò shǒushù bǐjiào hǎo, jiù shì gè xiǎo shǒushù, bàn gè xiǎoshí dào yí gè xiǎoshí jiù zuòhǎo le.
+Ò, hǎo ba. Xièxie yīshēng.`,`Mǎkè déle lánwěiyán, zhè jǐ tiān zài yīyuàn zhùyuàn zhìliáo. Dàifu gěi tā zuòle shǒushù, tā shēntǐ hěn bàng, huīfù de búcuò, dì-èr tiān jiù hǎo diǎnr le, shāngkǒu yě bú tài téng le, zhǐshì hái bù néng xià chuáng. Tā de jǐ gè hǎo péngyou dōu dānxīn tā, pǎodào yīyuàn lái kàn tā. Ālǐ shuō: “Nǐ yào hǎohǎo xiūxi, ànshí chī yào!” Jiéxī shuō: “Nǐ yǐhòu bié zài áoyè le, yào gǎi yi gǎi bú jiànkāng de shēnghuó xíguàn.” Lìli shuō: “Nǐ yīnggāi shǎo chī liángde, làde, shǎo wánr yóuxì, duō yùndòng yùndòng.” Sān gè hǎo péngyou xiàng māma yíyàng de guānxīn, ràng Mǎkè hǎo gǎndòng a! Mǎkè gàosu sān gè péngyou: “Fàngxīn ba, sān gè xiǎo dàifu! Wǒ hěn kuài jiù huì huīfù jiànkāng de. Dào nà shí, wǒmen yòu kěyǐ yìqǐ shàngkè, yìqǐ pǎotiào, yìqǐ kāixīn kuàilè le!”`].map(x=>x.split('\n'));
+const LI=`我肚子疼，很想吐，也没有力气。|Người nói bị làm sao?|Đau bụng và muốn nôn|Đau đầu và sốt,Đau răng và ho,Đau lưng và chóng mặt
+我前天早上开始肚子疼，后来越来越疼。|Người nói bắt đầu đau từ khi nào?|Sáng hôm kia|Sáng hôm qua,Tối hôm kia,Sáng nay
+他发烧了，体温三十八度三。|Nhiệt độ cơ thể của anh ấy là bao nhiêu?|38.3 độ|36.3 độ,38.9 độ,39.9 độ
+医生说他的病不太严重，只是个小手术。|Bệnh của anh ấy thế nào?|Không nặng lắm|Rất nặng,Đã khỏi hẳn,Nặng hơn trước
+你的感冒好点儿了吗？好多了，谢谢你。|Người trả lời cảm thấy thế nào?|Đỡ nhiều rồi|Vẫn chưa đỡ,Nặng hơn trước,Đã khỏi hẳn
+医生说我应该少抽烟，少喝酒。|Người nói nên ít làm gì?|Hút thuốc và uống rượu|Uống nước và ăn hoa quả,Chơi game và ngủ,Chạy bộ và đi bộ
+他今天不能上课，因为他嗓子疼，不能说话。|Vì sao hôm nay anh ấy không thể đi học?|Vì đau họng không nói được|Vì sốt cao phải nhập viện,Vì đau bụng phải mổ,Vì không có sức
+马克住院了，他的朋友都来医院看他。|Bạn bè của Mark làm gì?|Đến bệnh viện thăm anh ấy|Đưa anh ấy về nhà,Cùng anh ấy nhập viện,Đến lớp học thay anh ấy
+你以后别熬夜了，应该多运动，多休息。|Người nói khuyên điều gì?|Đừng thức khuya nữa|Đừng chơi game nữa,Đừng hút thuốc nữa,Đừng uống rượu nữa
+我想请假，我头疼，还有点儿发烧。|Người nói muốn làm gì?|Xin nghỉ học|Làm phẫu thuật,Đi thăm bạn,Ra ngoài chơi`.split('\n');
+const S=`你 怎么 了|你怎么了？|Bạn bị sao vậy?|Nǐ zěnme le?
+我 肚子 疼 很 想 吐|我肚子疼，很想吐。|Tôi đau bụng, rất muốn nôn.|Wǒ dùzi téng, hěn xiǎng tù.
+开始 只是 有点儿 疼 后来 越来越 疼|开始只是有点儿疼，后来越来越疼。|Lúc đầu chỉ hơi đau, sau đó càng ngày càng đau.|Kāishǐ zhǐshì yǒudiǎnr téng, hòulái yuè lái yuè téng.
+他 的 病 严重 吗|他的病严重吗？|Bệnh của anh ấy có nặng không?|Tā de bìng yánzhòng ma?
+医生 给 他 做 了 手术|医生给他做了手术。|Bác sĩ đã mổ cho anh ấy.|Yīshēng gěi tā zuòle shǒushù.
+做 手术 比较 好|做手术比较好。|Làm phẫu thuật thì khá tốt.|Zuò shǒushù bǐjiào hǎo.
+他 恢复 得 不错 只是 还 不能 下床|他恢复得不错，只是还不能下床。|Anh ấy hồi phục khá tốt, chỉ là vẫn chưa thể xuống giường.|Tā huīfù de búcuò, zhǐshì hái bù néng xià chuáng.
+你 应该 多 休息 少 熬夜|你应该多休息，少熬夜。|Bạn nên nghỉ ngơi nhiều, bớt thức khuya.|Nǐ yīnggāi duō xiūxi, shǎo áoyè.
+医生 说 我 应该 少 抽烟 少 喝酒|医生说我应该少抽烟，少喝酒。|Bác sĩ nói tôi nên hút ít thuốc, uống ít rượu.|Yīshēng shuō wǒ yīnggāi shǎo chōuyān, shǎo hē jiǔ.
+你 的 感冒 好 点儿 了 吗|你的感冒好点儿了吗？|Bệnh cảm của bạn đỡ hơn chưa?|Nǐ de gǎnmào hǎo diǎnr le ma?
+他 的 几 个 好 朋友 都 担心 他|他的几个好朋友都担心他。|Mấy người bạn tốt của anh ấy đều lo cho anh ấy.|Tā de jǐ gè hǎo péngyou dōu dānxīn tā.
+头 越来越 疼 了|头越来越疼了。|Đầu càng ngày càng đau rồi.|Tóu yuè lái yuè téng le.`.split('\n').map(l=>l.split('|'));
+const EX={};`肚子|我的肚子很饿，想吃饭。|Wǒ de dùzi hěn è, xiǎng chī fàn.|Bụng tôi rất đói, muốn ăn cơm.
+疼|你哪儿疼？|Nǐ nǎr téng?|Bạn đau ở đâu?
+吐|我很想吐，肚子也疼。|Wǒ hěn xiǎng tù, dùzi yě téng.|Tôi rất buồn nôn, bụng cũng đau.
+力气|他很高，力气也很大。|Tā hěn gāo, lìqi yě hěn dà.|Anh ấy rất cao, sức cũng rất khỏe.
+前天|我前天去医院了。|Wǒ qiántiān qù yīyuàn le.|Hôm kia tôi đã đến bệnh viện.
+开始|开始我不喜欢吃辣的。|Kāishǐ wǒ bù xǐhuan chī là de.|Lúc đầu tôi không thích ăn cay.
+后来|后来他的病好了。|Hòulái tā de bìng hǎo le.|Sau đó bệnh của anh ấy khỏi rồi.
+越来越|天气越来越冷了。|Tiānqì yuè lái yuè lěng le.|Thời tiết càng ngày càng lạnh.
+发烧|他今天发烧，不能去上课。|Tā jīntiān fāshāo, bù néng qù shàngkè.|Hôm nay anh ấy bị sốt, không thể đi học.
+量|我量了，三十八度三。|Wǒ liáng le, sānshíbā dù sān.|Tôi đã đo rồi, 38,3 độ.
+体温|你的体温是多少度？|Nǐ de tǐwēn shì duōshao dù?|Nhiệt độ cơ thể của bạn là bao nhiêu độ?
+得病|你什么时候得的病？|Nǐ shénme shíhou dé de bìng?|Bạn bị bệnh từ khi nào?
+得|他得了第一名，我们都很高兴。|Tā déle dì-yī míng, wǒmen dōu hěn gāoxìng.|Anh ấy đạt hạng nhất, chúng tôi đều rất vui.
+病|我的病好多了。|Wǒ de bìng hǎo duō le.|Bệnh của tôi đỡ nhiều rồi.
+严重|你的病严重吗？|Nǐ de bìng yánzhòng ma?|Bệnh của bạn có nặng không?
+手术|他的手术做得很好。|Tā de shǒushù zuò de hěn hǎo.|Ca phẫu thuật của anh ấy làm rất tốt.
+药|我的药在哪儿？|Wǒ de yào zài nǎr?|Thuốc của tôi ở đâu?
+行|休息两天就行了。|Xiūxi liǎng tiān jiù xíng le.|Nghỉ hai ngày là được rồi.
+比较|这个药比较贵。|Zhège yào bǐjiào guì.|Thuốc này khá đắt.
+难受|今天我有点儿难受，不想吃饭。|Jīntiān wǒ yǒudiǎnr nánshòu, bù xiǎng chī fàn.|Hôm nay tôi hơi khó chịu, không muốn ăn cơm.
+牙|我的牙有点儿不舒服。|Wǒ de yá yǒudiǎnr bù shūfu.|Răng tôi hơi khó chịu.
+鼻子|她的鼻子很高。|Tā de bízi hěn gāo.|Mũi cô ấy rất cao.
+嗓子|我嗓子疼，不想说话。|Wǒ sǎngzi téng, bù xiǎng shuōhuà.|Tôi đau họng, không muốn nói chuyện.
+脖子|你的脖子怎么了？|Nǐ de bózi zěnme le?|Cổ của bạn bị sao vậy?
+眼睛|她的眼睛很大。|Tā de yǎnjing hěn dà.|Mắt cô ấy rất to.
+感冒|最近很多人都感冒了。|Zuìjìn hěn duō rén dōu gǎnmào le.|Gần đây nhiều người bị cảm.
+腰|你的腰怎么了？|Nǐ de yāo zěnme le?|Lưng của bạn bị sao vậy?
+胃|我的胃不太好，不能吃辣的。|Wǒ de wèi bú tài hǎo, bù néng chī là de.|Dạ dày tôi không tốt lắm, không ăn cay được.
+住院|他在医院住院三天了。|Tā zài yīyuàn zhùyuàn sān tiān le.|Anh ấy nằm viện ba ngày rồi.
+治疗|医生在给他治疗。|Yīshēng zài gěi tā zhìliáo.|Bác sĩ đang chữa trị cho anh ấy.
+大夫|这个大夫很好。|Zhège dàifu hěn hǎo.|Bác sĩ này rất giỏi.
+棒|你的汉语真棒！|Nǐ de Hànyǔ zhēn bàng!|Tiếng Trung của bạn giỏi thật!
+恢复|他的身体恢复得很快。|Tā de shēntǐ huīfù de hěn kuài.|Sức khỏe của anh ấy hồi phục rất nhanh.
+伤口|他的伤口还有点儿疼。|Tā de shāngkǒu hái yǒudiǎnr téng.|Vết thương của anh ấy vẫn còn hơi đau.
+只是|我想去，只是明天有课。|Wǒ xiǎng qù, zhǐshì míngtiān yǒu kè.|Tôi muốn đi, chỉ là ngày mai có tiết.
+担心|妈妈很担心我的身体。|Māma hěn dānxīn wǒ de shēntǐ.|Mẹ rất lo cho sức khỏe của tôi.
+看|我们一起去医院看马克吧。|Wǒmen yìqǐ qù yīyuàn kàn Mǎkè ba.|Chúng ta cùng đến bệnh viện thăm Mark nhé.
+好好|你生病了，要好好休息。|Nǐ shēngbìng le, yào hǎohǎo xiūxi.|Bạn bị bệnh rồi, phải nghỉ ngơi cho tốt.
+按时|你要按时吃饭。|Nǐ yào ànshí chī fàn.|Bạn phải ăn cơm đúng giờ.
+熬夜|他昨天熬夜了，今天很累。|Tā zuótiān áoyè le, jīntiān hěn lèi.|Hôm qua anh ấy thức khuya, hôm nay rất mệt.
+改|你的习惯不好，要改。|Nǐ de xíguàn bù hǎo, yào gǎi.|Thói quen của bạn không tốt, phải sửa.
+习惯|熬夜是不好的习惯。|Áoyè shì bù hǎo de xíguàn.|Thức khuya là thói quen không tốt.
+应该|你感冒了，应该去医院看看。|Nǐ gǎnmào le, yīnggāi qù yīyuàn kànkan.|Bạn bị cảm rồi, nên đến bệnh viện khám xem sao.
+凉|你嗓子疼，别吃太凉的东西。|Nǐ sǎngzi téng, bié chī tài liáng de dōngxi.|Bạn đau họng, đừng ăn đồ quá lạnh.
+游戏|我不喜欢这个游戏。|Wǒ bù xǐhuan zhège yóuxì.|Tôi không thích trò chơi này.
+像|你的眼睛像你爸爸。|Nǐ de yǎnjing xiàng nǐ bàba.|Mắt của bạn giống ba bạn.
+关心|老师很关心学生。|Lǎoshī hěn guānxīn xuésheng.|Thầy cô rất quan tâm học sinh.
+让|你的关心让我很高兴。|Nǐ de guānxīn ràng wǒ hěn gāoxìng.|Sự quan tâm của bạn khiến tôi rất vui.
+感动|看了这个电影，我很感动。|Kànle zhège diànyǐng, wǒ hěn gǎndòng.|Xem phim này xong tôi rất cảm động.
+那时|那时我还不会说汉语。|Nà shí wǒ hái bú huì shuō Hànyǔ.|Lúc đó tôi còn chưa biết nói tiếng Trung.
+跳|他跳得很高。|Tā tiào de hěn gāo.|Anh ấy nhảy rất cao.
+抽烟|这儿不能抽烟。|Zhèr bù néng chōuyān.|Ở đây không được hút thuốc.
+酒|我爸爸爱喝酒。|Wǒ bàba ài hē jiǔ.|Ba tôi thích uống rượu.
+希望|我希望你的病快点儿好。|Wǒ xīwàng nǐ de bìng kuài diǎnr hǎo.|Tôi hy vọng bệnh của bạn mau khỏi.
+瘦|他很高，也很瘦。|Tā hěn gāo, yě hěn shòu.|Anh ấy rất cao, cũng rất gầy.
+减肥|减肥要多运动，不要只吃水果。|Jiǎnféi yào duō yùndòng, bú yào zhǐ chī shuǐguǒ.|Giảm cân cần vận động nhiều, đừng chỉ ăn trái cây.
+只|我只有一个妹妹。|Wǒ zhǐ yǒu yí gè mèimei.|Tôi chỉ có một em gái.
+晕|我头很晕，想休息一下。|Wǒ tóu hěn yūn, xiǎng xiūxi yíxià.|Đầu tôi rất choáng, muốn nghỉ một lát.
+方法|学汉语有什么好方法？|Xué Hànyǔ yǒu shénme hǎo fāngfǎ?|Học tiếng Trung có cách nào hay không?`.split('\n').forEach(l=>{const[k,...r]=l.split('|');EX[k]=r});
+
+return{zh:'头越来越疼了',py:'Tóu yuè lái yuè téng le',tt:'头越来越疼了',ttl:`<ruby>第<rt>Dì</rt></ruby><ruby>11<rt>&nbsp;</rt></ruby><ruby>课<rt>kè</rt></ruby> <ruby>头<rt>Tóu</rt></ruby><ruby>越<rt>yuè</rt></ruby><ruby>来<rt>lái</rt></ruby><ruby>越<rt>yuè</rt></ruby><ruby>疼<rt>téng</rt></ruby><ruby>了<rt>le</rt></ruby>`,vi:'Bài 11: Đầu càng ngày càng đau rồi',goals:`
+<li>Hỏi về hiện tượng bất thường và mức độ bệnh: 你怎么了？哪儿不舒服？他的病(严)重吗？</li>
+<li>Miêu tả bệnh và mức độ: [身体部位] + 疼 / 难受 / 不舒服；副 + (严)重 (不太严重、比较严重、很严重).</li>
+<li>Hỏi và nói bệnh tình có đỡ không: 好点儿了吗？好多了；bổ sung điểm chưa như ý với 只是.</li>
+<li>Tường thuật diễn biến bệnh: 开始……，后来……；越来越 + Adj / V[tâm lý].</li>
+<li>Miêu tả mức độ cao hơn bình thường: 比较 + Adj; nói khả năng, điều kiện: 能 + V (+N).</li>
+<li>Khuyên nhủ: 应该 + V (+N)；多 / 少 + V (+N)；an ủi bạn bằng 别担心.</li>`,V,F,G,GA,GB,GC,RD,RP,LI,S,EX}})();
+DATA['2.2'].PH=phd(`肚子饿|dùzi è|đói bụng
+肚子疼|dùzi téng|đau bụng
+拉肚子|lā dùzi|tiêu chảy
+头疼|tóuténg|đau đầu
+不太疼|bú tài téng|không đau lắm
+想吐|xiǎng tù|buồn nôn, muốn nôn
+吐出来|tù chūlái|nôn ra
+不想吐|bù xiǎng tù|không buồn nôn
+没有力气|méiyǒu lìqi|không có sức
+力气很大|lìqi hěn dà|sức rất khỏe
+力气不大|lìqi bú dà|sức không khỏe
+前天早上|qiántiān zǎoshang|sáng hôm kia
+前天晚上|qiántiān wǎnshang|tối hôm kia
+前天下午|qiántiān xiàwǔ|chiều hôm kia
+开始的时候|kāishǐ de shíhou|lúc bắt đầu
+开始不认识|kāishǐ bú rènshi|lúc đầu không quen biết
+开始有点儿疼|kāishǐ yǒudiǎnr téng|lúc đầu hơi đau
+后来又看了一次|hòulái yòu kànle yí cì|sau đó lại khám thêm một lần
+后来越来越好|hòulái yuè lái yuè hǎo|sau đó càng ngày càng tốt
+后来慢慢好了|hòulái mànmàn hǎo le|sau đó dần dần khỏi
+越来越疼|yuè lái yuè téng|càng ngày càng đau
+越来越喜欢|yuè lái yuè xǐhuan|càng ngày càng thích
+越来越好|yuè lái yuè hǎo|càng ngày càng tốt
+发高烧|fā gāoshāo|sốt cao
+发低烧|fā dīshāo|sốt nhẹ
+发烧了|fāshāo le|bị sốt rồi
+量一量|liáng yi liáng|đo thử
+量身高|liáng shēngāo|đo chiều cao
+量体温|liáng tǐwēn|đo nhiệt độ cơ thể
+体温有点儿高|tǐwēn yǒudiǎnr gāo|nhiệt độ cơ thể hơi cao
+体温很高|tǐwēn hěn gāo|nhiệt độ cơ thể rất cao
+他得病了|tā débìng le|anh ấy bị bệnh rồi
+得了什么病|déle shénme bìng|bị bệnh gì
+得了感冒|déle gǎnmào|bị cảm
+得第一|dé dì-yī|đạt hạng nhất
+得了病|déle bìng|mắc bệnh
+没得病|méi dé bìng|không bị bệnh
+什么病|shénme bìng|bệnh gì
+他的病好了|tā de bìng hǎo le|bệnh của anh ấy khỏi rồi
+看病|kànbìng|khám bệnh
+病了|bìng le|bị ốm rồi
+病了三天|bìngle sān tiān|ốm ba ngày
+病得很重|bìng de hěn zhòng|bệnh rất nặng
+不太严重|bú tài yánzhòng|không nặng lắm
+比较严重|bǐjiào yánzhòng|khá nặng
+很严重|hěn yánzhòng|rất nặng
+小手术|xiǎo shǒushù|tiểu phẫu
+做手术|zuò shǒushù|làm phẫu thuật
+做一个手术|zuò yí gè shǒushù|làm một ca phẫu thuật
+喝药|hē yào|uống thuốc (thuốc nước)
+吃药|chī yào|uống thuốc
+买药|mǎi yào|mua thuốc
+行吗|xíng ma|được không
+不行|bù xíng|không được
+行不行|xíng bu xíng|được không
+比较疼|bǐjiào téng|khá đau
+比较好|bǐjiào hǎo|khá tốt
+很难受|hěn nánshòu|rất khó chịu
+觉得难受|juéde nánshòu|thấy khó chịu
+不难受|bù nánshòu|không khó chịu
+牙疼|yá téng|đau răng
+看牙|kàn yá|đi khám răng
+刷牙|shuā yá|đánh răng
+鼻子有点儿不舒服|bízi yǒudiǎnr bù shūfu|mũi hơi khó chịu
+鼻子疼|bízi téng|đau mũi
+鼻子不通|bízi bù tōng|nghẹt mũi
+嗓子很难受|sǎngzi hěn nánshòu|cổ họng rất khó chịu
+嗓子疼|sǎngzi téng|đau họng
+嗓子不舒服|sǎngzi bù shūfu|cổ họng khó chịu
+脖子疼|bózi téng|đau cổ
+脖子不舒服|bózi bù shūfu|cổ khó chịu
+脖子有点儿疼|bózi yǒudiǎnr téng|cổ hơi đau
+眼睛需要休息|yǎnjing xūyào xiūxi|mắt cần nghỉ ngơi
+眼睛疼|yǎnjing téng|đau mắt
+眼睛不舒服|yǎnjing bù shūfu|mắt khó chịu
+感冒了|gǎnmào le|bị cảm rồi
+得感冒|dé gǎnmào|bị cảm
+感冒药|gǎnmào yào|thuốc cảm
+腰不舒服|yāo bù shūfu|lưng khó chịu
+腰疼|yāo téng|đau lưng
+腰很疼|yāo hěn téng|lưng rất đau
+胃疼|wèi téng|đau dạ dày
+胃不舒服|wèi bù shūfu|dạ dày khó chịu
+胃炎|wèiyán|viêm dạ dày
+住院了|zhùyuàn le|nhập viện rồi
+住三天院|zhù sān tiān yuàn|nằm viện ba ngày
+要住院|yào zhùyuàn|phải nhập viện
+治疗阑尾炎|zhìliáo lánwěiyán|chữa viêm ruột thừa
+住院治疗|zhùyuàn zhìliáo|nhập viện điều trị
+治疗感冒|zhìliáo gǎnmào|chữa cảm
+一位大夫|yí wèi dàifu|một vị bác sĩ
+女大夫|nǚ dàifu|nữ bác sĩ
+看大夫|kàn dàifu|đi khám bác sĩ
+太棒了|tài bàng le|tuyệt quá
+很棒|hěn bàng|rất giỏi
+身体很棒|shēntǐ hěn bàng|sức khỏe rất tốt
+恢复健康|huīfù jiànkāng|hồi phục sức khỏe
+恢复得不错|huīfù de búcuò|hồi phục khá tốt
+很快恢复|hěn kuài huīfù|hồi phục rất nhanh
+伤口很疼|shāngkǒu hěn téng|vết thương rất đau
+伤口不太疼|shāngkǒu bú tài téng|vết thương không đau lắm
+伤口好了|shāngkǒu hǎo le|vết thương lành rồi
+只是还有点儿疼|zhǐshì hái yǒudiǎnr téng|chỉ là vẫn còn hơi đau
+只是没有时间|zhǐshì méiyǒu shíjiān|chỉ là không có thời gian
+只是有点儿累|zhǐshì yǒudiǎnr lèi|chỉ là hơi mệt
+担心考试|dānxīn kǎoshì|lo lắng về kỳ thi
+别担心|bié dānxīn|đừng lo
+很担心|hěn dānxīn|rất lo
+看病人|kàn bìngrén|thăm người bệnh
+看朋友|kàn péngyou|thăm bạn bè
+去医院看他|qù yīyuàn kàn tā|đến bệnh viện thăm anh ấy
+好好休息|hǎohǎo xiūxi|nghỉ ngơi cho tốt
+好好吃药|hǎohǎo chī yào|uống thuốc cẩn thận
+好好学习|hǎohǎo xuéxí|học tập chăm chỉ
+按时吃药|ànshí chī yào|uống thuốc đúng giờ
+按时上课|ànshí shàngkè|đi học đúng giờ
+按时睡觉|ànshí shuìjiào|đi ngủ đúng giờ
+少熬夜|shǎo áoyè|bớt thức khuya
+别熬夜|bié áoyè|đừng thức khuya
+经常熬夜|jīngcháng áoyè|thường xuyên thức khuya
+改一改|gǎi yi gǎi|sửa lại
+有问题就改|yǒu wèntí jiù gǎi|có vấn đề thì sửa
+改名字|gǎi míngzi|đổi tên
+生活习惯|shēnghuó xíguàn|thói quen sinh hoạt
+学习习惯|xuéxí xíguàn|thói quen học tập
+好习惯|hǎo xíguàn|thói quen tốt
+应该多休息|yīnggāi duō xiūxi|nên nghỉ ngơi nhiều
+应该去医院|yīnggāi qù yīyuàn|nên đến bệnh viện
+不应该|bù yīnggāi|không nên
+凉的饮料|liáng de yǐnliào|đồ uống lạnh
+吃凉的|chī liáng de|ăn đồ lạnh
+很凉|hěn liáng|rất lạnh, rất mát
+玩儿游戏|wánr yóuxì|chơi game
+电脑游戏|diànnǎo yóuxì|game máy tính
+手机游戏|shǒujī yóuxì|game điện thoại
+像朋友一样|xiàng péngyou yíyàng|giống như bạn bè
+像妈妈|xiàng māma|giống mẹ
+很像|hěn xiàng|rất giống
+关心家人|guānxīn jiārén|quan tâm người nhà
+关心朋友|guānxīn péngyou|quan tâm bạn bè
+很关心|hěn guānxīn|rất quan tâm
+让人高兴|ràng rén gāoxìng|khiến người ta vui
+让我感动|ràng wǒ gǎndòng|khiến tôi cảm động
+让他休息|ràng tā xiūxi|bảo anh ấy nghỉ ngơi
+非常感动|fēicháng gǎndòng|vô cùng cảm động
+很感动|hěn gǎndòng|rất cảm động
+那时的同学|nà shí de tóngxué|bạn học thời đó
+到那时|dào nà shí|đến lúc đó
+那时的我|nà shí de wǒ|tôi của lúc đó
+跳舞|tiàowǔ|nhảy múa
+跑跑跳跳|pǎopǎo tiàotiào|chạy nhảy
+跳高|tiàogāo|nhảy cao
+爱抽烟|ài chōuyān|thích hút thuốc
+经常抽烟|jīngcháng chōuyān|thường xuyên hút thuốc
+别抽烟|bié chōuyān|đừng hút thuốc
+喝酒|hē jiǔ|uống rượu
+啤酒|píjiǔ|bia
+白酒|báijiǔ|rượu trắng
+希望你快乐|xīwàng nǐ kuàilè|hy vọng bạn vui vẻ
+希望你健康|xīwàng nǐ jiànkāng|hy vọng bạn khỏe mạnh
+不希望|bù xīwàng|không hy vọng
+比较瘦|bǐjiào shòu|khá gầy
+很瘦|hěn shòu|rất gầy
+太瘦了|tài shòu le|gầy quá
+想减肥|xiǎng jiǎnféi|muốn giảm cân
+在减肥|zài jiǎnféi|đang giảm cân
+不减肥|bù jiǎnféi|không giảm cân
+只吃水果|zhǐ chī shuǐguǒ|chỉ ăn trái cây
+只喝水|zhǐ hē shuǐ|chỉ uống nước
+只有一个|zhǐ yǒu yí gè|chỉ có một cái
+头晕|tóuyūn|chóng mặt
+很晕|hěn yūn|rất chóng mặt
+有点儿晕|yǒudiǎnr yūn|hơi chóng mặt
+减肥的方法|jiǎnféi de fāngfǎ|cách giảm cân
+好方法|hǎo fāngfǎ|cách hay
+学习方法|xuéxí fāngfǎ|phương pháp học tập`);
+DATA['2.3']=(()=>{
+const V=`1|旅游|lǚyóu|động.|du lịch|想去旅游；去北京旅游；去海南旅游
+2|南方|nánfāng|danh.|miền Nam|去南方旅游；南方人；南方菜
+3|北方|běifāng|danh.|miền Bắc|去北方旅游；北方人；北方菜
+4|听说|tīngshuō|động.|nghe nói|听说很不错；听说他去北京了；听说过
+5|冰灯|bīngdēng|danh.|băng đăng|看冰灯；漂亮的冰灯；哈尔滨的冰灯
+6|风景|fēngjǐng|danh.|phong cảnh|漂亮的风景；风景很美；看风景
+7|美|měi|tính.|đẹp, xinh đẹp|风景很美；美景；美极了
+8|阳光|yángguāng|danh.|nắng, ánh nắng|有阳光；阳光很好；没有阳光
+9|大海|dàhǎi|danh.|biển|蓝色的大海；看大海；大海边
+10|沙滩|shātān|danh.|bãi cát|黄色的沙滩；海边的沙滩；去沙滩
+11|假期|jiàqī|danh.|kỳ nghỉ|假期去玩儿；春节假期；长假期
+12|长|cháng|tính.|dài|假期时间很长；很长；不太长
+13|春节|Chūnjié|danh.|Tết|过春节；春节快乐；春节放假
+14|前后|qiánhòu|danh.|trước sau|春节前后；放假前后；周五前后
+15|准备|zhǔnbèi|động.|chuẩn bị|准备考试；准备一下；准备好了
+16|跟团|gēn tuán||du lịch theo đoàn|跟团旅游；跟团去；不跟团
+17|安全|ānquán|tính.|an toàn|很安全；安全的地方；不太安全
+18|自由|zìyóu|tính.|tự do|更自由；不自由；自由的生活
+18|自由行|zìyóuxíng|động.|du lịch tự túc|喜欢自由行；选自由行；自由行旅游
+19|决定|juédìng|động.|quyết định|决定去旅游；自己决定；还没决定
+20|旅行社|lǚxíngshè|danh.|công ty du lịch|这家旅行社；一家旅行社；旅行社的经理
+20|旅行|lǚxíng|động.|du lịch|去旅行；喜欢旅行；旅行回来
+21|方式|fāngshì|danh.|cách, cách thức|旅行方式；生活方式；交通方式
+22|订|dìng|động.|đặt, đặt trước|订房间；订蛋糕；订票
+23|票|piào|danh.|vé|一张票；车票；机票；火车票；飞机票；地铁票；门票；电影票
+24|宾馆|bīnguǎn|danh.|khách sạn, nhà khách|一家宾馆；大宾馆；订宾馆
+25|选|xuǎn|động.|chọn, chọn lựa|选课；选旅行社；选一个
+26|查|chá|động.|tra, tìm, kiểm tra|查词典；上网查；查一下
+27|地图|dìtú|danh.|bản đồ|一张地图；中国地图；看地图
+28|城市|chéngshì|danh.|thành phố|北方的城市；大城市；漂亮的城市
+28|市|shì|danh.|thành phố|北京市；南京市；上海市
+29|懂|dǒng|động.|hiểu|好懂；听懂；看懂
+30|小吃|xiǎochī|danh.|đồ ăn vặt|吃小吃；好吃的小吃；北京小吃
+31|闹笑话|nào xiàohuà||gây ra chuyện buồn cười|闹了一个笑话；闹过笑话；常闹笑话
+31|笑话|xiàohua|danh.|trò đùa, chuyện cười|说笑话；一个笑话；听笑话
+32|商量|shāngliang|động.|thương lượng, bàn bạc|跟朋友商量；商量一下；商量好了
+33|负责|fùzé|động.|phụ trách|负责订票；负责订宾馆；负责联系
+34|笑|xiào|động.|cười|笑了；爱笑的人；哈哈大笑
+35|硬座|yìngzuò|danh.|ghế cứng (hạng vé)|只有硬座了；硬座票；订硬座
+35|软座|ruǎnzuò|danh.|ghế mềm (hạng vé)|订软座票去天津；软座票；坐软座
+35|座|zuò|danh.|ghế, chỗ ngồi|一张座票；这儿有座；没有座
+36|卧铺|wòpù|danh.|giường nằm (hạng vé)|一张卧铺票；订卧铺；卧铺票
+36|硬卧|yìngwò|danh.|giường cứng (hạng vé)|硬卧比较便宜；硬卧票；订硬卧
+36|软卧|ruǎnwò|danh.|giường mềm (hạng vé)|软卧比较舒服；软卧票；订软卧
+37|次|cì|lượng.|lượng từ dùng cho số hiệu chuyến tàu|T235次；车次；K2288次
+38|出发|chūfā|động.|xuất phát|早上出发；几点出发；明天出发
+39|极|jí|phó.|cực kỳ, vô cùng|漂亮极了；好极了；高兴极了
+40|着急|zháojí|tính.|lo lắng, sốt ruột|很着急；着急回家；不着急
+40|急|jí|tính.|sốt ruột, nôn nóng|心急；很急；不急
+41|快捷酒店|kuàijié jiǔdiàn|danh.|khách sạn bình dân|住快捷酒店；订快捷酒店；一家快捷酒店
+41|酒店|jiǔdiàn|danh.|khách sạn|一家酒店；大酒店；酒店的房间
+42|联系|liánxì|động.|liên hệ|联系学校；跟老师联系；电话联系
+43|经理|jīnglǐ|danh.|giám đốc|公司经理；酒店经理；王经理
+44|交通|jiāotōng|danh.|giao thông|交通方便；交通不太方便；市里的交通
+45|十星级|shí xīngjí||mười sao|住十星级酒店；十星级宾馆；要十星级
+45|星级|xīngjí|KB.|hạng sao|五星级；三星级；四星级
+46|外星人|wàixīngrén|danh.|người ngoài hành tinh|一个外星人；像外星人；看见外星人
+47|要求|yāoqiú|danh.|yêu cầu|很多要求；没有要求；有要求
+48|不错|búcuò|tính.|khá tốt|很不错；工作不错；写得不错
+49|开玩笑|kāi wánxiào||nói đùa, giỡn|跟人开玩笑；开玩笑的；别开玩笑
+50|海边|hǎi biān||bờ biển|在海边；海边的酒店；去海边
+51|单人间|dānrénjiān|danh.|phòng đơn|一个单人间；订单人间；没有单人间
+51|双人间|shuāngrénjiān|danh.|phòng đôi|三个双人间；订双人间；有双人间
+52|只好|zhǐhǎo|phó.|chỉ đành, đành phải|只好回家；只好订；只好跟团
+53|干净|gānjìng|tính.|sạch, sạch sẽ|很干净；干净极了；干净的房间
+54|离开|líkāi|động.|rời, rời khỏi|离开家；离开学校；离开酒店
+54|离|lí|động.|rời khỏi|离家；离校；离店
+55|中心|zhōngxīn|danh.|trung tâm|市中心；在中心；城市中心`.split('\n').map(l=>{const[n,h,p,t,m,e]=l.split('|');return{n,h,p,t,m,e}});
+const F=`快放假了，我想去海边＿＿。|旅游|决定,商量,负责|Sắp nghỉ rồi, tôi muốn đi du lịch ở biển.
+听说哈尔滨的＿＿很漂亮。|冰灯|查,决定,商量|Nghe nói băng đăng ở Cáp Nhĩ Tân rất đẹp.
+我喜欢蓝色的＿＿，也喜欢黄色的沙滩。|大海|春节,假期,经理|Tôi thích biển xanh, cũng thích bãi cát vàng.
+这里的＿＿很美，我们拍了很多照片。|风景|方式,要求,地图|Phong cảnh ở đây rất đẹp, chúng tôi chụp rất nhiều ảnh.
+春节＿＿，旅游的人多极了。|前后|阳光,大海,地图|Khoảng dịp Tết người đi du lịch đông cực kỳ.
+我们不跟团，自己玩儿更＿＿，时间地方都可以自己决定。|自由|商量,订,选|Chúng tôi không đi theo đoàn, tự đi chơi thì tự do hơn.
+我听说这家＿＿很不错，可以帮客人订票，订宾馆。|旅行社|沙滩,冰灯,地图|Tôi nghe nói công ty du lịch này rất tốt, có thể giúp khách đặt vé, đặt khách sạn.
+你们商量好了吗？什么时候＿＿？|出发|干净,安全,美|Các bạn bàn xong chưa? Khi nào xuất phát?
+我想订一间＿＿，我一个人住。|单人间|地图,小吃,交通|Tôi muốn đặt một phòng đơn, tôi ở một mình.
+他是这家酒店的＿＿，你可以问他。|经理|方式,要求,沙滩|Ông ấy là giám đốc của khách sạn này, bạn có thể hỏi ông ấy.
+我马上上网＿＿一下哪个宾馆更好。|查|订,笑,着急|Tôi lên mạng tra xem khách sạn nào tốt hơn.
+我没有票了，＿＿回家。|只好|极了,不错,前后|Tôi hết vé rồi, đành về nhà.
+这个房间＿＿极了，我很喜欢。|干净|订,选,联系|Căn phòng này sạch cực kỳ, tôi rất thích.
+他一听就＿＿了，说我是开玩笑。|笑|查,极,出发|Vừa nghe anh ấy đã cười, bảo tôi nói đùa.
+这个酒店在市＿＿，交通很方便。|中心|边,前后,地图|Khách sạn này ở trung tâm thành phố, giao thông rất tiện.
+你可以打电话＿＿一下经理。|联系|查,选,笑|Bạn có thể gọi điện liên hệ với giám đốc.`.split('\n');
+const G=[
+['去哪儿 + V + 好？','去哪儿 + V + 好？','Dùng để bàn bạc, thương lượng địa điểm làm một việc. 去哪儿 đứng trước động từ chính, 好 ở cuối câu để hỏi ý kiến “đi đâu thì tốt”. Có thể thêm các lựa chọn bằng 还是.','去哪儿玩儿好？|Qù nǎr wánr hǎo?|Đi đâu chơi thì tốt?;;去哪儿吃饭好？|Qù nǎr chī fàn hǎo?|Đi đâu ăn cơm thì tốt?;;去哪儿买东西好？|Qù nǎr mǎi dōngxi hǎo?|Đi đâu mua đồ thì tốt?;;去哪儿旅行好？三亚还是哈尔滨？|Qù nǎr lǚxíng hǎo? Sānyà háishi Hā’ěrbīn?|Đi du lịch ở đâu thì tốt? Tam Á hay Cáp Nhĩ Tân?','Không nói 玩儿去哪儿好: 去哪儿 phải đứng trước động từ. 哪儿 đã là từ để hỏi nên không thêm 吗. Đừng nhầm với 哪儿好玩儿？ (chỗ nào vui), ý nghĩa khác. Trả lời bằng đề xuất: 去三亚吧.'],
+['什么时候 + V + 好？','什么时候 + V + 好？','Dùng để bàn bạc, thương lượng thời gian làm một việc. Từ chỉ thời gian đứng trước động từ.','什么时候去云南好？|Shénme shíhou qù Yúnnán hǎo?|Khi nào đi Vân Nam thì tốt?;;什么时候去旅行好？|Shénme shíhou qù lǚxíng hǎo?|Khi nào đi du lịch thì tốt?;;什么时候吃饭好？|Shénme shíhou chī fàn hǎo?|Khi nào ăn cơm thì tốt?;;八月前后去吧。|Bā yuè qiánhòu qù ba.|Khoảng tháng Tám đi nhé.','Tiếng Việt có thể nói “đi Vân Nam khi nào thì tốt” nhưng tiếng Trung từ chỉ thời gian đứng TRƯỚC động từ: 什么时候去云南好, không nói 去云南什么时候好. Không thêm 吗 sau 什么时候.'],
+['怎么 + V + 好？','怎么 + V + 好？','Dùng để bàn bạc, thương lượng cách thức làm một việc. 怎么 + động từ hỏi “bằng cách nào”.','怎么去好？|Zěnme qù hǎo?|Đi bằng cách nào thì tốt?;;怎么做好？|Zěnme zuò hǎo?|Làm thế nào thì tốt?;;怎么玩儿好？|Zěnme wánr hǎo?|Chơi thế nào thì tốt?;;怎么去长城好？开车还是坐火车？|Zěnme qù Chángchéng hǎo? Kāi chē háishi zuò huǒchē?|Đi Vạn Lý Trường Thành thế nào thì tốt? Lái xe hay đi tàu?','怎么 đứng ngay trước động từ: 怎么去, không nói 怎么样去. Phân biệt: 怎么 + V hỏi cách thức, 怎么了 (Bài 11) hỏi chuyện bất thường, 怎么样 hỏi nhận xét hoặc ý kiến.'],
+['[时间点] + 前后','[时间点] + 前后','Dùng để diễn tả một thời điểm ước chừng, trước hoặc sau một thời điểm cụ thể.','春节前后旅游的人多极了。|Chūnjié qiánhòu lǚyóu de rén duō jí le.|Khoảng dịp Tết người đi du lịch đông cực kỳ.;;周五前后我们出发。|Zhōuwǔ qiánhòu wǒmen chūfā.|Khoảng thứ Sáu chúng tôi xuất phát.;;八点前后|bā diǎn qiánhòu|khoảng tám giờ;;李老师今年四十岁左右。|Lǐ lǎoshī jīnnián sìshí suì zuǒyòu.|Thầy Lý năm nay khoảng bốn mươi tuổi.','前后 chỉ dùng cho thời điểm (春节前后, 两点前后). 左右 đứng sau từ chỉ số lượng để chỉ số ước chừng (五斤左右, 一周左右) và cũng dùng được cho thời điểm (八点左右). Không nói 五斤前后, 一周前后, 二十人前后, và cũng không nói 春节左右.'],
+['[想法]，怎么样？','[想法]，怎么样？','Dùng để đưa ra ý tưởng dưới dạng câu hỏi và hỏi ý kiến đối phương. Đã có đề xuất cụ thể rồi mới hỏi “thế nào”.','去云南怎么样？|Qù Yúnnán zěnmeyàng?|Đi Vân Nam thì sao?;;放假去怎么样？|Fàngjià qù zěnmeyàng?|Nghỉ rồi đi thì sao?;;坐火车去怎么样？|Zuò huǒchē qù zěnmeyàng?|Đi bằng tàu thì sao?;;去云南看玉龙雪山怎么样？|Qù Yúnnán kàn Yùlóng Xuěshān zěnmeyàng?|Đến Vân Nam xem núi tuyết Ngọc Long thì sao?','怎么样 đã là câu hỏi nên không thêm 吗 (không nói 去云南怎么样吗). Khác với 去哪儿 + V + 好 (chưa biết đi đâu), ở đây người nói đã có ý kiến và xin đối phương đồng ý hay không. Trả lời: 好啊 hoặc 不太好.'],
+['要 + V','要 + V','Dùng để diễn tả mong muốn hoặc quyết tâm làm một việc. 想 + V thường chỉ là ý định, chưa chắc đã quyết thực hiện; còn 要 + V là đã quyết định làm và sẽ thực hiện.','我要订一个房间。|Wǒ yào dìng yí gè fángjiān.|Tôi muốn đặt một phòng.;;他要学游泳。|Tā yào xué yóuyǒng.|Anh ấy muốn học bơi.;;她要唱歌。|Tā yào chàng gē.|Cô ấy muốn hát.;;我不想考试，是老师要考试。|Wǒ bù xiǎng kǎoshì, shì lǎoshī yào kǎoshì.|Tôi không muốn thi, là thầy giáo bắt thi.','Người Việt dịch “không muốn” thành 不要 là sai ý: 要 + V (ý muốn, quyết tâm) thường không dùng dạng phủ định, muốn nói “không muốn” thì dùng 不想 + V. 不要 + V có nghĩa là “đừng”.'],
+['有 + 去 + [地点] + 的 + [票] + 吗？','有 + 去 + [地点] + 的 + [票] + 吗？ ； 有 + 硬 / 软 + 座 / 卧 + 吗？','Dùng để hỏi có vé đi một nơi nào đó không, hoặc hỏi còn loại chỗ ngồi nào. Cách trả lời: 有, 没有 hoặc 只有……了.','有去哈尔滨的火车票吗？|Yǒu qù Hā’ěrbīn de huǒchēpiào ma?|Có vé tàu đi Cáp Nhĩ Tân không?;;有去海南的飞机票吗？|Yǒu qù Hǎinán de fēijīpiào ma?|Có vé máy bay đi Hải Nam không?;;有软卧吗？|Yǒu ruǎnwò ma?|Có giường mềm không?;;只有硬座了。|Zhǐ yǒu yìngzuò le.|Chỉ còn ghế cứng thôi.','Tiếng Việt nói “vé tàu đi Cáp Nhĩ Tân”, nhưng tiếng Trung phải đặt 去 + địa điểm + 的 trước danh từ 票: 去哈尔滨的火车票, không nói 火车票去哈尔滨. Phủ định của 有 là 没有, không nói 不有.'],
+['什么时候 / 几点 + 出发 / 到？','什么时候 / 几点 + 出发 / 到？ ； [时间] + 出发 / 到','Hỏi và nói giờ phương tiện giao thông xuất phát hoặc đến nơi. Từ chỉ thời gian đứng trước 出发 / 到. 次 là lượng từ dùng cho số hiệu chuyến tàu.','请问，T236次几点出发，几点到？|Qǐngwèn, T236 cì jǐ diǎn chūfā, jǐ diǎn dào?|Xin hỏi, tàu T236 mấy giờ xuất phát, mấy giờ đến?;;晚上7:35出发，第二天早上7:43到。|Wǎnshang qī diǎn sānshíwǔ chūfā, dì-èr tiān zǎoshang qī diǎn sìshísān dào.|Xuất phát lúc 7 giờ 35 tối, sáng hôm sau 7 giờ 43 đến.;;飞机几点出发？|Fēijī jǐ diǎn chūfā?|Máy bay mấy giờ xuất phát?;;早上8:57从天津出发，第二天6:08到昆明。|Zǎoshang bā diǎn wǔshíqī cóng Tiānjīn chūfā, dì-èr tiān liù diǎn líng bā dào Kūnmíng.|Xuất phát từ Thiên Tân lúc 8 giờ 57 sáng, hôm sau 6 giờ 08 đến Côn Minh.','Giờ phải đứng trước 出发 / 到: 晚上7:35出发, không nói 出发晚上7:35. Điểm xuất phát dùng 从 + địa điểm + 出发, điểm đến dùng 到 + địa điểm. Hỏi giờ có 几点 hoặc 什么时候 thì không thêm 吗.'],
+['[票] + 多少钱一张？','[票] + 多少钱一张？ ； [票] + 数 + 元 + 一张','Hỏi và nói giá vé. 张 là lượng từ của vé. 元 là cách nói viết, khẩu ngữ hay nói 块.','硬卧票多少钱一张？|Yìngwò piào duōshao qián yì zhāng?|Vé giường cứng bao nhiêu tiền một tấm?;;360.5元一张。|Sānbǎi liùshí diǎn wǔ yuán yì zhāng.|360,5 tệ một tấm.;;软卧票多少钱一张？|Ruǎnwò piào duōshao qián yì zhāng?|Vé giường mềm bao nhiêu tiền một tấm?;;硬座302.5元一张。|Yìngzuò sānbǎi líng èr diǎn wǔ yuán yì zhāng.|Ghế cứng 302,5 tệ một tấm.','Không nói 一张票多少钱 theo thói quen Việt “một tấm vé bao nhiêu”, mà dùng 票 + 多少钱 + 一张 (giá tính cho một tấm). Khi trả lời, đặt số tiền và 元 trước 一张: 360.5元一张. 多少钱 đã là từ để hỏi nên không thêm 吗.'],
+['[宾馆名] + 在哪儿？','[宾馆名] + 在哪儿？ ； [宾馆名] + 在 + [处所]','Hỏi và nói vị trí cụ thể của khách sạn. 在 ở đây là động từ “ở”, theo sau là nơi chốn.','你们宾馆在哪儿？|Nǐmen bīnguǎn zài nǎr?|Khách sạn của các bạn ở đâu?;;我们宾馆在海边。|Wǒmen bīnguǎn zài hǎibiān.|Khách sạn của chúng tôi ở bờ biển.;;我们宾馆在市中心。|Wǒmen bīnguǎn zài shì zhōngxīn.|Khách sạn của chúng tôi ở trung tâm thành phố.;;那家酒店在什么路附近？|Nà jiā jiǔdiàn zài shénme lù fùjìn?|Khách sạn đó ở gần đường nào?','Không nói 我们宾馆海边在: 在 đứng trước nơi chốn. 哪儿 đã là từ để hỏi nên không thêm 吗 (không nói 你们宾馆在哪儿吗). Khác với 在 + nơi chốn đứng trước động từ ở Bài 2: 我在医院工作.'],
+['有 + [房间] + 吗？','有 + [房间] + 吗？ ； 有 + [房间]','Hỏi và trả lời xem có loại phòng cụ thể nào đó hay không.','有双人间吗？|Yǒu shuāngrénjiān ma?|Có phòng đôi không?;;有双人间。|Yǒu shuāngrénjiān.|Có phòng đôi.;;有单人间吗？|Yǒu dānrénjiān ma?|Có phòng đơn không?;;没有单人间了，双人间还有。|Méiyǒu dānrénjiān le, shuāngrénjiān hái yǒu.|Hết phòng đơn rồi, phòng đôi thì vẫn còn.','Phủ định của 有 là 没有, không nói 不有. Muốn nói “vẫn còn” dùng 还有 (还 đứng trước 有). Câu hỏi có/không dùng 吗; nếu đã có từ để hỏi như 几, 多少 thì không thêm 吗.'],
+['[房间] + 多少钱一天？','[房间] + 多少钱一天？ ； [房间] + 数 + 元 + 一天','Hỏi và nói giá phòng tính theo ngày. Giá và 元 đứng trước 一天.','双人间多少钱一天？|Shuāngrénjiān duōshao qián yì tiān?|Phòng đôi bao nhiêu tiền một ngày?;;218元一天。|Èrbǎi yīshíbā yuán yì tiān.|218 tệ một ngày.;;双人间365元一天。|Shuāngrénjiān sānbǎi liùshíwǔ yuán yì tiān.|Phòng đôi 365 tệ một ngày.;;双人间还有，328元一天。|Shuāngrénjiān hái yǒu, sānbǎi èrshíbā yuán yì tiān.|Phòng đôi vẫn còn, 328 tệ một ngày.','Giống cấu trúc hỏi giá vé: 多少钱 + một đơn vị (一张, 一天). Trả lời dùng số + 元 + 一天. Số 2 trong 200 đọc là 二百 (èrbǎi); trước lượng từ thông thường mới dùng 两.'],
+['Adj + 极了','Adj + 极了','Dùng để miêu tả hoặc đánh giá mức độ tính chất của sự vật đạt đến đỉnh điểm, “cực kỳ, vô cùng”. 极了 đứng sau tính từ.','好极了|hǎo jí le|tốt cực kỳ;;漂亮极了|piàoliang jí le|đẹp cực kỳ;;高兴极了|gāoxìng jí le|vui cực kỳ;;风景美极了，交通也方便极了。|Fēngjǐng měi jí le, jiāotōng yě fāngbiàn jí le.|Phong cảnh đẹp cực kỳ, giao thông cũng tiện lợi cực kỳ.','极了 đứng SAU tính từ (好极了) còn 非常 đứng TRƯỚC (非常好). Không dùng 很 cùng 极了 (không nói 很好极了, 很美极了). Cuối cụm luôn có 了.']];
+const GA=`我们＿＿旅行好？三亚还是哈尔滨？|去哪儿|什么时候,怎么,多少钱|Chọn địa điểm: Tam Á hay Cáp Nhĩ Tân.
+＿＿去云南好？八月前后吧。|什么时候|去哪儿,怎么,几张|Bàn bạc thời gian đi Vân Nam.
+去长城＿＿去好？坐火车还是开车？|怎么|什么时候,哪儿,多少钱|Bàn bạc cách thức đi.
+春节＿＿，旅游的人多极了。|前后|阳光,大海,地图|Thời điểm ước chừng quanh dịp Tết.
+去云南看雪山，＿＿？|怎么样|极了,前后,一天|Đưa ý kiến rồi hỏi đối phương.
+我＿＿订一个单人间，一天多少钱？|要|极了,前后,在|Quyết tâm làm một việc: 要 + V.
+请问，有去哈尔滨＿＿火车票吗？|的|在,了,和|Hỏi vé đi một nơi nào đó.
+请问，T236次几点＿＿，几点到？|出发|着急,联系,商量|Hỏi giờ xuất phát và giờ đến.
+硬卧票多少钱＿＿？|一张|一个,一次,一口|Hỏi giá một tấm vé.
+你们宾馆＿＿哪儿？|在|有,去,到|Hỏi vị trí khách sạn.
+你们有双人间＿＿？|吗|呢,极了,前后|Hỏi có loại phòng nào đó không.
+双人间多少钱＿＿？|一天|一张,一次,一口|Hỏi giá phòng tính theo ngày.
+这家酒店的风景美＿＿，交通也很方便。|极了|很,太,最|Mức độ cao nhất: Adj + 极了.`.split('\n');
+const GB=`玩儿去哪儿好？|Sai|Phải nói 去哪儿玩儿好. 去哪儿 đứng trước động từ.
+什么时候去云南好？|Đúng|Đúng: 什么时候 + V + 好 dùng bàn bạc thời gian.
+去云南什么时候好？|Sai|Từ chỉ thời gian đứng trước động từ: 什么时候去云南好.
+我们怎么样去好？|Sai|Hỏi cách thức dùng 怎么 + V + 好: 我们怎么去好？
+春节前后旅游的人很多。|Đúng|Đúng: 前后 dùng cho thời điểm ước chừng.
+我们一周前后到北京。|Sai|前后 chỉ dùng cho thời điểm, không dùng cho khoảng thời gian: 一周左右.
+李老师今年四十岁左右。|Đúng|Đúng: 左右 đứng sau từ chỉ số lượng để chỉ số ước chừng.
+去云南怎么样吗？|Sai|怎么样 đã là câu hỏi nên bỏ 吗: 去云南怎么样？
+我要订一个房间。|Đúng|Đúng: 要 + V biểu thị mong muốn, quyết tâm làm.
+有火车票去哈尔滨吗？|Sai|Phải nói 有去哈尔滨的火车票吗？ 去 + địa điểm + 的 đứng trước 票.
+有去海南的飞机票吗？|Đúng|Đúng: 有 + 去 + địa điểm + 的 + 票 + 吗.
+我们宾馆海边在。|Sai|Phải nói 我们宾馆在海边. 在 đứng trước nơi chốn.
+你们宾馆在哪儿吗？|Sai|哪儿 đã là từ để hỏi nên bỏ 吗: 你们宾馆在哪儿？
+酒店的风景很美极了。|Sai|Không dùng 很 cùng với 极了: 风景美极了.
+宾馆的交通方便极了。|Đúng|Đúng: Adj + 极了.`.split('\n');
+const GC=`去海南吧。|我们去哪儿玩儿好？
+春节前后去吧。|什么时候去好？
+坐火车去吧。|怎么去好？
+有，硬座和硬卧都有。|有去昆明的火车票吗？
+513.5元一张。|硬卧票多少钱一张？
+早上8:57出发。|火车几点出发？
+我们宾馆在海边。|你们宾馆在哪儿？
+328元一天。|双人间多少钱一天？`.split('\n');
+const RD=[{t:'Bài khóa 1',L:`马克：快放假了，我们去旅游，怎么样？
+平田：好啊，去哪儿玩儿好？南方还是北方？
+杰希：听说哈尔滨的冰灯很漂亮！
+阿里：我不去，那儿太冷了。
+马克：去南方吧，云南怎么样？风景美，天气也暖和。
+莉莉：我看过何大华在海南拍的照片，有阳光、大海、沙滩，非常美。我们去海南，怎么样？
+平田：假期那么长，都去吧。什么时候去好？一放假就走吗？
+杰希：放假第二周，春节前后去吧，第一周可以准备一下。
+阿里：你们觉得怎么去好？自己玩儿还是跟团？
+莉莉：我觉得跟团更方便，也更安全。
+马克：我觉得自己玩儿更自由，时间、地方都可以自己决定。
+平田：我听说旅行社有一种“自由行”的旅行方式，可以帮客人订票，订宾馆，到了地方客人自己玩儿，我觉得这种更好。
+马克：那我们就选这一种吧，我上网查一下哪个旅行社更好。`,Q:`阿里为什么不想去哈尔滨？|因为那儿太冷了|因为那儿太贵了,因为那儿人太多,因为他没有时间
+马克觉得云南怎么样？|风景美，天气也暖和|天气很冷，风景不错,人很多，不太安全,太远了，不方便
+莉莉看过何大华在哪儿拍的照片？|海南|云南,哈尔滨,北京
+海南的照片上有什么？|阳光、大海、沙滩|冰灯、雪山、湖水,长城、故宫、公园,小吃、饭馆、书店
+杰希觉得什么时候去好？|放假第二周，春节前后|一放假就走,放假第一周,春节以后
+谁觉得跟团更安全？|莉莉|马克,平田,阿里
+马克为什么觉得自己玩儿好？|更自由|更便宜,更安全,更方便
+最后大家选了什么旅行方式？|自由行|跟团,一个人去,不去了`},
+{t:'Bài khóa 2',p:1,L:`留学生在中国可能都会闹点儿笑话，今天就说说平田、马克他们闹的笑话吧。
+几个朋友商量好春节前后要去云南和海南旅行。平田负责买票，他问售票员：“有1月30号去昆明的火车票吗？不要坐的，要睡觉的。”售票员一听就笑了：“是不要硬座，要卧铺吧？”“对对，软的卧铺多少钱一张？”“K2288次的只有硬卧了，513.5元一张，早上8:57从天津出发，第二天6:08到昆明。”“那好吧，就要这个吧。”
+马克负责订宾馆，他想过几天再订。中国朋友告诉他春节前后旅游的人多极了，不早点儿订可能就没地方住了。马克一听着急了，马上上网订宾馆。他找到一家三亚的快捷酒店，打电话联系时他跟经理说：“我的朋友有的要订交通方便的，有的要可以上网的，有的要能看见大海的，我要‘十星级’的！”经理听了哈哈大笑：“你们是外星人啊？都这个时候了，还有这么多的要求，能订上就不错了，还‘十星级’呢！”马克笑着说：“我是开玩笑的。”经理说：“我帮你联系一家在海边的快捷酒店吧。”“太好了！谢谢您啊！”“那家酒店在什么路附近？有单人间吗？多少钱一天？”“哦，没有单人间了，双人间还有，328元一天。”马克只好要了三个双人间。宾馆是贵了点儿，可是风景美极了，交通也方便极了。`,Q:`平田负责做什么？|买票|订宾馆,选旅行社,开车
+平田想买去哪儿的火车票？|昆明|三亚,海南,北京
+平田最后要了什么票？|硬卧票|软卧票,硬座票,飞机票
+硬卧票多少钱一张？|513.5元|315.5元,5135元,328元
+火车几点从天津出发？|早上8:57|早上6:08,晚上8:57,晚上6:08
+马克为什么着急了？|中国朋友说旅游的人多极了，可能没地方住|他没有钱，不能订宾馆,他找不到朋友,他不想去旅游
+马克说他要几星级的酒店？|十星级|五星级,三星级,两星级
+经理为什么哈哈大笑？|因为马克的要求太多了|因为马克的汉语不好,因为酒店很便宜,因为马克订了票
+马克最后订了什么房间？|三个双人间|三个单人间,一个双人间,两个单人间
+马克觉得宾馆怎么样？|贵了点儿，可是风景美极了，交通也方便极了|很便宜，可是风景不好,不贵，可是交通不方便,很贵，风景也不好`}];
+const RP=[`Kuài fàngjià le, wǒmen qù lǚyóu, zěnmeyàng?
+Hǎo a, qù nǎr wánr hǎo? Nánfāng háishi běifāng?
+Tīngshuō Hā’ěrbīn de bīngdēng hěn piàoliang!
+Wǒ bú qù, nàr tài lěng le.
+Qù nánfāng ba, Yúnnán zěnmeyàng? Fēngjǐng měi, tiānqì yě nuǎnhuo.
+Wǒ kànguo Hé Dàhuá zài Hǎinán pāi de zhàopiàn, yǒu yángguāng, dàhǎi, shātān, fēicháng měi. Wǒmen qù Hǎinán, zěnmeyàng?
+Jiàqī nàme cháng, dōu qù ba. Shénme shíhou qù hǎo? Yí fàngjià jiù zǒu ma?
+Fàngjià dì-èr zhōu, Chūnjié qiánhòu qù ba, dì-yī zhōu kěyǐ zhǔnbèi yíxià.
+Nǐmen juéde zěnme qù hǎo? Zìjǐ wánr háishi gēn tuán?
+Wǒ juéde gēn tuán gèng fāngbiàn, yě gèng ānquán.
+Wǒ juéde zìjǐ wánr gèng zìyóu, shíjiān, dìfang dōu kěyǐ zìjǐ juédìng.
+Wǒ tīngshuō lǚxíngshè yǒu yì zhǒng “zìyóuxíng” de lǚxíng fāngshì, kěyǐ bāng kèrén dìng piào, dìng bīnguǎn, dàole dìfang kèrén zìjǐ wánr, wǒ juéde zhè zhǒng gèng hǎo.
+Nà wǒmen jiù xuǎn zhè yì zhǒng ba, wǒ shàngwǎng chá yíxià nǎge lǚxíngshè gèng hǎo.`,`Liúxuéshēng zài Zhōngguó kěnéng dōu huì nào diǎnr xiàohua, jīntiān jiù shuōshuo Píngtián, Mǎkè tāmen nào de xiàohua ba.
+Jǐ gè péngyou shāngliang hǎo Chūnjié qiánhòu yào qù Yúnnán hé Hǎinán lǚxíng. Píngtián fùzé mǎi piào, tā wèn shòupiàoyuán: “Yǒu 1 yuè 30 hào qù Kūnmíng de huǒchēpiào ma? Bú yào zuò de, yào shuìjiào de.” Shòupiàoyuán yì tīng jiù xiào le: “Shì bú yào yìngzuò, yào wòpù ba?” “Duì duì, ruǎn de wòpù duōshao qián yì zhāng?” “K2288 cì de zhǐ yǒu yìngwò le, 513.5 yuán yì zhāng, zǎoshang 8:57 cóng Tiānjīn chūfā, dì-èr tiān 6:08 dào Kūnmíng.” “Nà hǎo ba, jiù yào zhège ba.”
+Mǎkè fùzé dìng bīnguǎn, tā xiǎng guò jǐ tiān zài dìng. Zhōngguó péngyou gàosu tā Chūnjié qiánhòu lǚyóu de rén duō jí le, bù zǎo diǎnr dìng kěnéng jiù méi dìfang zhù le. Mǎkè yì tīng zháojí le, mǎshàng shàngwǎng dìng bīnguǎn. Tā zhǎodào yì jiā Sānyà de kuàijié jiǔdiàn, dǎ diànhuà liánxì shí tā gēn jīnglǐ shuō: “Wǒ de péngyou yǒude yào dìng jiāotōng fāngbiàn de, yǒude yào kěyǐ shàngwǎng de, yǒude yào néng kànjiàn dàhǎi de, wǒ yào ‘shí xīngjí’ de!” Jīnglǐ tīngle hāhā dàxiào: “Nǐmen shì wàixīngrén a? Dōu zhège shíhou le, hái yǒu zhème duō de yāoqiú, néng dìngshàng jiù búcuò le, hái ‘shí xīngjí’ ne!” Mǎkè xiàozhe shuō: “Wǒ shì kāi wánxiào de.” Jīnglǐ shuō: “Wǒ bāng nǐ liánxì yì jiā zài hǎibiān de kuàijié jiǔdiàn ba.” “Tài hǎo le! Xièxie nín a!” “Nà jiā jiǔdiàn zài shénme lù fùjìn? Yǒu dānrénjiān ma? Duōshao qián yì tiān?” “Ò, méiyǒu dānrénjiān le, shuāngrénjiān hái yǒu, 328 yuán yì tiān.” Mǎkè zhǐhǎo yàole sān gè shuāngrénjiān. Bīnguǎn shì guì le diǎnr, kěshì fēngjǐng měi jí le, jiāotōng yě fāngbiàn jí le.`].map(x=>x.split('\n'));
+const LI=`快放假了，我们去南方旅游，怎么样？|Người nói đề nghị làm gì?|Đi du lịch miền Nam|Đi du lịch miền Bắc,Ở nhà nghỉ ngơi,Đi học thêm
+听说哈尔滨的冰灯很漂亮，可是那儿太冷了。|Người nói thấy Cáp Nhĩ Tân có vấn đề gì?|Quá lạnh|Quá nóng,Quá đông người,Quá đắt
+春节前后去旅游的人多极了，我们早点儿订票吧。|Người nói muốn làm gì?|Đặt vé sớm|Đi ngay hôm nay,Hủy chuyến đi,Mua vé muộn hơn
+我觉得跟团更安全，自己玩儿更自由。|Theo người nói đi tự túc có ưu điểm gì?|Tự do hơn|An toàn hơn,Rẻ hơn,Gần hơn
+请问，有去西安的火车票吗？|Người nói muốn mua vé đi đâu?|Tây An|Côn Minh,Bắc Kinh,Cáp Nhĩ Tân
+T236次晚上七点三十五分出发，第二天早上七点四十三分到。|Tàu T236 xuất phát lúc mấy giờ?|7 giờ 35 tối|7 giờ 43 sáng,7 giờ 35 sáng,7 giờ 43 tối
+硬座票八十元一张，硬卧票一百二十元一张。|Vé giường cứng bao nhiêu tiền một tấm?|120 tệ|80 tệ,102 tệ,210 tệ
+我们的宾馆在海边，交通很方便。|Khách sạn của họ ở đâu?|Ở bờ biển|Ở trung tâm thành phố,Ở nhà ga,Ở sân bay
+对不起，没有单人间了，双人间还有，三百二十八元一天。|Khách sạn còn loại phòng nào?|Phòng đôi|Phòng đơn,Phòng ba,Phòng bốn
+这个酒店的风景美极了，房间也干净极了。|Người nói đánh giá khách sạn thế nào?|Phong cảnh rất đẹp và phòng rất sạch|Phong cảnh đẹp nhưng phòng bẩn,Phòng sạch nhưng giao thông bất tiện,Giá rẻ nhưng phòng nhỏ`.split('\n');
+const S=`我们 去哪儿 玩儿 好|我们去哪儿玩儿好？|Chúng ta đi đâu chơi thì tốt?|Wǒmen qù nǎr wánr hǎo?
+什么 时候 去 云南 好|什么时候去云南好？|Khi nào đi Vân Nam thì tốt?|Shénme shíhou qù Yúnnán hǎo?
+怎么 去 长城 好|怎么去长城好？|Đi Vạn Lý Trường Thành bằng cách nào thì tốt?|Zěnme qù Chángchéng hǎo?
+春节 前后 旅游 的 人 多 极了|春节前后旅游的人多极了。|Khoảng dịp Tết người đi du lịch đông cực kỳ.|Chūnjié qiánhòu lǚyóu de rén duō jí le.
+去 云南 怎么样|去云南怎么样？|Đi Vân Nam thì thế nào?|Qù Yúnnán zěnmeyàng?
+我 要 订 一 个 房间|我要订一个房间。|Tôi muốn đặt một phòng.|Wǒ yào dìng yí gè fángjiān.
+有 去 昆明 的 火车票 吗|有去昆明的火车票吗？|Có vé tàu đi Côn Minh không?|Yǒu qù Kūnmíng de huǒchēpiào ma?
+硬卧票 多少 钱 一 张|硬卧票多少钱一张？|Vé giường cứng bao nhiêu tiền một tấm?|Yìngwò piào duōshao qián yì zhāng?
+你们 宾馆 在 哪儿|你们宾馆在哪儿？|Khách sạn của các bạn ở đâu?|Nǐmen bīnguǎn zài nǎr?
+我们 宾馆 在 海边|我们宾馆在海边。|Khách sạn của chúng tôi ở bờ biển.|Wǒmen bīnguǎn zài hǎibiān.
+双人间 多少 钱 一 天|双人间多少钱一天？|Phòng đôi bao nhiêu tiền một ngày?|Shuāngrénjiān duōshao qián yì tiān?
+风景 美 极了 交通 也 方便 极了|风景美极了，交通也方便极了。|Phong cảnh đẹp cực kỳ, giao thông cũng tiện lợi cực kỳ.|Fēngjǐng měi jí le, jiāotōng yě fāngbiàn jí le.`.split('\n').map(l=>l.split('|'));
+const EX={};`旅游|放假以后我们去旅游吧。|Fàngjià yǐhòu wǒmen qù lǚyóu ba.|Nghỉ rồi chúng ta đi du lịch nhé.
+南方|南方的冬天不太冷。|Nánfāng de dōngtiān bú tài lěng.|Mùa đông ở miền Nam không lạnh lắm.
+北方|北方的冬天很冷。|Běifāng de dōngtiān hěn lěng.|Mùa đông ở miền Bắc rất lạnh.
+听说|听说云南的风景很美。|Tīngshuō Yúnnán de fēngjǐng hěn měi.|Nghe nói phong cảnh Vân Nam rất đẹp.
+冰灯|冬天哈尔滨有很多冰灯。|Dōngtiān Hā’ěrbīn yǒu hěn duō bīngdēng.|Mùa đông Cáp Nhĩ Tân có rất nhiều băng đăng.
+风景|这儿的风景真好看。|Zhèr de fēngjǐng zhēn hǎokàn.|Phong cảnh ở đây thật đẹp.
+美|这个地方很美，我想多住几天。|Zhège dìfang hěn měi, wǒ xiǎng duō zhù jǐ tiān.|Nơi này rất đẹp, tôi muốn ở thêm vài ngày.
+阳光|冬天的阳光很暖和。|Dōngtiān de yángguāng hěn nuǎnhuo.|Nắng mùa đông rất ấm.
+大海|孩子们都喜欢大海。|Háizimen dōu xǐhuan dàhǎi.|Bọn trẻ đều thích biển.
+沙滩|我们在沙滩上玩儿了一天。|Wǒmen zài shātān shang wánrle yì tiān.|Chúng tôi chơi trên bãi cát cả ngày.
+假期|这个假期你有什么打算？|Zhège jiàqī nǐ yǒu shénme dǎsuàn?|Kỳ nghỉ này bạn có dự định gì?
+长|他的头发很长。|Tā de tóufa hěn cháng.|Tóc anh ấy rất dài.
+春节|你们春节放几天假？|Nǐmen Chūnjié fàng jǐ tiān jià?|Tết các bạn nghỉ mấy ngày?
+前后|八月前后我想去海南。|Bā yuè qiánhòu wǒ xiǎng qù Hǎinán.|Khoảng tháng Tám tôi muốn đi Hải Nam.
+准备|你准备去哪儿旅游？|Nǐ zhǔnbèi qù nǎr lǚyóu?|Bạn chuẩn bị đi du lịch ở đâu?
+跟团|我不喜欢跟团，我喜欢自己玩儿。|Wǒ bù xǐhuan gēn tuán, wǒ xǐhuan zìjǐ wánr.|Tôi không thích đi theo đoàn, tôi thích tự đi chơi.
+安全|这个城市很安全，晚上也可以出去玩儿。|Zhège chéngshì hěn ānquán, wǎnshang yě kěyǐ chūqù wánr.|Thành phố này rất an toàn, buổi tối cũng có thể ra ngoài chơi.
+自由|在这儿工作时间很自由。|Zài zhèr gōngzuò shíjiān hěn zìyóu.|Làm việc ở đây thời gian rất tự do.
+自由行|这次去云南，我们选了自由行。|Zhè cì qù Yúnnán, wǒmen xuǎnle zìyóuxíng.|Lần này đi Vân Nam, chúng tôi chọn du lịch tự túc.
+决定|我决定明天就去订票。|Wǒ juédìng míngtiān jiù qù dìng piào.|Tôi quyết định ngày mai đi đặt vé.
+旅行社|旅行社的人帮我们订了票。|Lǚxíngshè de rén bāng wǒmen dìngle piào.|Nhân viên công ty du lịch đã giúp chúng tôi đặt vé.
+旅行|我最喜欢和朋友一起旅行。|Wǒ zuì xǐhuan hé péngyou yìqǐ lǚxíng.|Tôi thích nhất là đi du lịch cùng bạn bè.
+方式|这种方式更好。|Zhè zhǒng fāngshì gèng hǎo.|Cách này tốt hơn.
+订|你订好宾馆了吗？|Nǐ dìnghǎo bīnguǎn le ma?|Bạn đã đặt xong khách sạn chưa?
+票|你买票了吗？|Nǐ mǎi piào le ma?|Bạn mua vé chưa?
+宾馆|这家宾馆离火车站很近。|Zhè jiā bīnguǎn lí huǒchēzhàn hěn jìn.|Khách sạn này rất gần ga tàu.
+选|你选哪个？|Nǐ xuǎn nǎge?|Bạn chọn cái nào?
+查|你帮我查查哪个酒店好，行吗？|Nǐ bāng wǒ chácha nǎge jiǔdiàn hǎo, xíng ma?|Bạn giúp tôi tra xem khách sạn nào tốt được không?
+地图|我的手机里有地图。|Wǒ de shǒujī lǐ yǒu dìtú.|Trong điện thoại tôi có bản đồ.
+城市|你去过哪些城市？|Nǐ qùguo nǎxiē chéngshì?|Bạn đã đi qua những thành phố nào?
+市|这个市很大，也很漂亮。|Zhège shì hěn dà, yě hěn piàoliang.|Thành phố này rất lớn và cũng rất đẹp.
+懂|老师说得很慢，我都听懂了。|Lǎoshī shuō de hěn màn, wǒ dōu tīngdǒng le.|Thầy nói rất chậm, tôi đều nghe hiểu.
+小吃|西安有很多好吃的小吃。|Xī’ān yǒu hěn duō hǎochī de xiǎochī.|Tây An có rất nhiều món ăn vặt ngon.
+闹笑话|我刚来中国的时候闹过很多笑话。|Wǒ gāng lái Zhōngguó de shíhou nàoguo hěn duō xiàohua.|Lúc mới đến Trung Quốc tôi đã gây ra rất nhiều chuyện buồn cười.
+笑话|他说了一个很好笑的笑话。|Tā shuōle yí gè hěn hǎoxiào de xiàohua.|Anh ấy kể một chuyện cười rất buồn cười.
+商量|这件事我们商量一下再决定。|Zhè jiàn shì wǒmen shāngliang yíxià zài juédìng.|Việc này chúng ta bàn bạc một chút rồi hãy quyết định.
+负责|这件事谁负责？|Zhè jiàn shì shéi fùzé?|Việc này ai phụ trách?
+笑|大家听了都笑了。|Dàjiā tīngle dōu xiào le.|Mọi người nghe xong đều cười.
+硬座|硬座比较便宜。|Yìngzuò bǐjiào piányi.|Ghế cứng khá rẻ.
+软座|软座很舒服，可是比较贵。|Ruǎnzuò hěn shūfu, kěshì bǐjiào guì.|Ghế mềm rất thoải mái nhưng khá đắt.
+座|请问，这个座有人吗？|Qǐngwèn, zhège zuò yǒu rén ma?|Xin hỏi, chỗ này có người ngồi không?
+卧铺|坐卧铺可以睡觉。|Zuò wòpù kěyǐ shuìjiào.|Đi giường nằm có thể ngủ.
+硬卧|硬卧票是三百二十元一张。|Yìngwò piào shì sānbǎi èrshí yuán yì zhāng.|Vé giường cứng là 320 tệ một tấm.
+软卧|软卧的房间很干净。|Ruǎnwò de fángjiān hěn gānjìng.|Khoang giường mềm rất sạch.
+次|请问，这是去北京的T235次吗？|Qǐngwèn, zhè shì qù Běijīng de T235 cì ma?|Xin hỏi, đây là chuyến T235 đi Bắc Kinh phải không?
+出发|我们明天早上七点出发。|Wǒmen míngtiān zǎoshang qī diǎn chūfā.|Sáng mai bảy giờ chúng tôi xuất phát.
+极|这个菜好吃极了！|Zhège cài hǎochī jí le!|Món này ngon cực kỳ!
+着急|别着急，我们还有时间。|Bié zháojí, wǒmen hái yǒu shíjiān.|Đừng sốt ruột, chúng ta vẫn còn thời gian.
+急|你别急，慢慢说。|Nǐ bié jí, mànmàn shuō.|Bạn đừng nóng, nói từ từ thôi.
+快捷酒店|快捷酒店不太贵，也很干净。|Kuàijié jiǔdiàn bú tài guì, yě hěn gānjìng.|Khách sạn bình dân không đắt lắm và cũng rất sạch.
+酒店|这家酒店在市中心。|Zhè jiā jiǔdiàn zài shì zhōngxīn.|Khách sạn này ở trung tâm thành phố.
+联系|到了以后请给我打电话联系。|Dàole yǐhòu qǐng gěi wǒ dǎ diànhuà liánxì.|Đến nơi rồi xin gọi điện liên hệ với tôi.
+经理|我们经理今天不在。|Wǒmen jīnglǐ jīntiān bú zài.|Giám đốc của chúng tôi hôm nay không có ở đây.
+交通|这个城市的交通很方便。|Zhège chéngshì de jiāotōng hěn fāngbiàn.|Giao thông ở thành phố này rất thuận tiện.
+十星级|没有十星级的酒店。|Méiyǒu shí xīngjí de jiǔdiàn.|Không có khách sạn mười sao.
+星级|这个酒店是几星级的？|Zhège jiǔdiàn shì jǐ xīngjí de?|Khách sạn này mấy sao?
+外星人|电影里的外星人很可爱。|Diànyǐng lǐ de wàixīngrén hěn kě’ài.|Người ngoài hành tinh trong phim rất dễ thương.
+要求|他的要求太高了。|Tā de yāoqiú tài gāo le.|Yêu cầu của anh ấy cao quá.
+不错|这家饭馆的菜不错。|Zhè jiā fànguǎn de cài búcuò.|Món ăn của quán này khá ngon.
+开玩笑|我是开玩笑的，你别生气。|Wǒ shì kāi wánxiào de, nǐ bié shēngqì.|Tôi nói đùa thôi, bạn đừng giận.
+海边|我们住在海边的一家酒店。|Wǒmen zhù zài hǎibiān de yì jiā jiǔdiàn.|Chúng tôi ở một khách sạn bên bờ biển.
+单人间|我想订一个单人间。|Wǒ xiǎng dìng yí gè dānrénjiān.|Tôi muốn đặt một phòng đơn.
+双人间|这个双人间有两张床。|Zhège shuāngrénjiān yǒu liǎng zhāng chuáng.|Phòng đôi này có hai cái giường.
+只好|没有票了，我们只好明天再走。|Méiyǒu piào le, wǒmen zhǐhǎo míngtiān zài zǒu.|Hết vé rồi, chúng tôi đành ngày mai mới đi.
+干净|这家饭馆儿干净吗？|Zhè jiā fànguǎnr gānjìng ma?|Quán này có sạch không?
+离开|火车八点离开北京。|Huǒchē bā diǎn líkāi Běijīng.|Tàu rời Bắc Kinh lúc tám giờ.
+离|我家离学校很近。|Wǒ jiā lí xuéxiào hěn jìn.|Nhà tôi cách trường rất gần.
+中心|公园在城市的中心。|Gōngyuán zài chéngshì de zhōngxīn.|Công viên ở trung tâm thành phố.`.split('\n').forEach(l=>{const[k,...r]=l.split('|');EX[k]=r});
+
+return{zh:'我想去旅游',py:'Wǒ xiǎng qù lǚyóu',tt:'我想去旅游',ttl:`<ruby>第<rt>Dì</rt></ruby><ruby>12<rt>&nbsp;</rt></ruby><ruby>课<rt>kè</rt></ruby> <ruby>我<rt>Wǒ</rt></ruby><ruby>想<rt>xiǎng</rt></ruby><ruby>去<rt>qù</rt></ruby><ruby>旅<rt>lǚ</rt></ruby><ruby>游<rt>yóu</rt></ruby>`,vi:'Bài 12: Tôi muốn đi du lịch',goals:`
+<li>Bàn bạc địa điểm, thời gian, cách thức làm một việc: 去哪儿 + V + 好？什么时候 + V + 好？怎么 + V + 好？</li>
+<li>Nói thời điểm ước chừng và hỏi ý kiến: [时间点] + 前后；[想法]，怎么样？</li>
+<li>Bày tỏ mong muốn, quyết tâm: 要 + V (phân biệt với 想 + V).</li>
+<li>Hỏi và nói về vé: 有去……的……票吗？什么时候 / 几点 + 出发 / 到？[票] + 多少钱一张？</li>
+<li>Hỏi và nói về khách sạn: [宾馆名] + 在哪儿？有 + [房间] + 吗？[房间] + 多少钱一天？</li>
+<li>Miêu tả mức độ cao nhất: Adj + 极了 (美极了, 方便极了).</li>`,V,F,G,GA,GB,GC,RD,RP,LI,S,EX}})();
+DATA['2.3'].PH=phd(`想去旅游|xiǎng qù lǚyóu|muốn đi du lịch
+去北京旅游|qù Běijīng lǚyóu|đi Bắc Kinh du lịch
+去海南旅游|qù Hǎinán lǚyóu|đi Hải Nam du lịch
+去南方旅游|qù nánfāng lǚyóu|đi du lịch miền Nam
+南方人|nánfāng rén|người miền Nam
+南方菜|nánfāng cài|món ăn miền Nam
+去北方旅游|qù běifāng lǚyóu|đi du lịch miền Bắc
+北方人|běifāng rén|người miền Bắc
+北方菜|běifāng cài|món ăn miền Bắc
+听说很不错|tīngshuō hěn búcuò|nghe nói rất tốt
+听说他去北京了|tīngshuō tā qù Běijīng le|nghe nói anh ấy đi Bắc Kinh rồi
+听说过|tīngshuōguo|đã từng nghe nói
+看冰灯|kàn bīngdēng|xem băng đăng
+漂亮的冰灯|piàoliang de bīngdēng|băng đăng đẹp
+哈尔滨的冰灯|Hā’ěrbīn de bīngdēng|băng đăng ở Cáp Nhĩ Tân
+漂亮的风景|piàoliang de fēngjǐng|phong cảnh đẹp
+风景很美|fēngjǐng hěn měi|phong cảnh rất đẹp
+看风景|kàn fēngjǐng|ngắm phong cảnh
+美景|měijǐng|cảnh đẹp
+美极了|měi jí le|đẹp cực kỳ
+有阳光|yǒu yángguāng|có nắng
+阳光很好|yángguāng hěn hǎo|nắng rất đẹp
+没有阳光|méiyǒu yángguāng|không có nắng
+蓝色的大海|lánsè de dàhǎi|biển xanh
+看大海|kàn dàhǎi|ngắm biển
+大海边|dàhǎi biān|bên bờ biển
+黄色的沙滩|huángsè de shātān|bãi cát vàng
+海边的沙滩|hǎibiān de shātān|bãi cát ven biển
+去沙滩|qù shātān|ra bãi cát
+假期去玩儿|jiàqī qù wánr|kỳ nghỉ đi chơi
+春节假期|Chūnjié jiàqī|kỳ nghỉ Tết
+长假期|cháng jiàqī|kỳ nghỉ dài
+假期时间很长|jiàqī shíjiān hěn cháng|kỳ nghỉ rất dài
+很长|hěn cháng|rất dài
+不太长|bú tài cháng|không dài lắm
+过春节|guò Chūnjié|đón Tết
+春节快乐|Chūnjié kuàilè|chúc mừng năm mới
+春节放假|Chūnjié fàngjià|nghỉ Tết
+春节前后|Chūnjié qiánhòu|khoảng dịp Tết
+放假前后|fàngjià qiánhòu|khoảng thời gian nghỉ
+周五前后|zhōuwǔ qiánhòu|khoảng thứ Sáu
+准备考试|zhǔnbèi kǎoshì|chuẩn bị thi
+准备一下|zhǔnbèi yíxià|chuẩn bị một chút
+准备好了|zhǔnbèi hǎo le|chuẩn bị xong rồi
+跟团旅游|gēn tuán lǚyóu|du lịch theo đoàn
+跟团去|gēn tuán qù|đi theo đoàn
+不跟团|bù gēn tuán|không đi theo đoàn
+很安全|hěn ānquán|rất an toàn
+安全的地方|ānquán de dìfang|nơi an toàn
+不太安全|bú tài ānquán|không an toàn lắm
+更自由|gèng zìyóu|tự do hơn
+不自由|bú zìyóu|không tự do
+自由的生活|zìyóu de shēnghuó|cuộc sống tự do
+喜欢自由行|xǐhuan zìyóuxíng|thích du lịch tự túc
+选自由行|xuǎn zìyóuxíng|chọn du lịch tự túc
+自由行旅游|zìyóuxíng lǚyóu|du lịch tự túc
+决定去旅游|juédìng qù lǚyóu|quyết định đi du lịch
+自己决定|zìjǐ juédìng|tự quyết định
+还没决定|hái méi juédìng|chưa quyết định
+这家旅行社|zhè jiā lǚxíngshè|công ty du lịch này
+一家旅行社|yì jiā lǚxíngshè|một công ty du lịch
+旅行社的经理|lǚxíngshè de jīnglǐ|giám đốc công ty du lịch
+去旅行|qù lǚxíng|đi du lịch
+喜欢旅行|xǐhuan lǚxíng|thích du lịch
+旅行回来|lǚxíng huílái|đi du lịch về
+旅行方式|lǚxíng fāngshì|cách thức du lịch
+生活方式|shēnghuó fāngshì|lối sống
+交通方式|jiāotōng fāngshì|phương tiện đi lại
+订房间|dìng fángjiān|đặt phòng
+订蛋糕|dìng dàngāo|đặt bánh kem
+订票|dìng piào|đặt vé
+一张票|yì zhāng piào|một tấm vé
+车票|chēpiào|vé xe
+机票|jīpiào|vé máy bay
+火车票|huǒchēpiào|vé tàu hỏa
+飞机票|fēijīpiào|vé máy bay
+地铁票|dìtiěpiào|vé tàu điện ngầm
+门票|ménpiào|vé vào cửa
+电影票|diànyǐngpiào|vé xem phim
+一家宾馆|yì jiā bīnguǎn|một khách sạn
+大宾馆|dà bīnguǎn|khách sạn lớn
+订宾馆|dìng bīnguǎn|đặt khách sạn
+选课|xuǎn kè|chọn môn học
+选旅行社|xuǎn lǚxíngshè|chọn công ty du lịch
+选一个|xuǎn yí gè|chọn một cái
+查词典|chá cídiǎn|tra từ điển
+上网查|shàngwǎng chá|lên mạng tra
+查一下|chá yíxià|tra một chút
+一张地图|yì zhāng dìtú|một tấm bản đồ
+中国地图|Zhōngguó dìtú|bản đồ Trung Quốc
+看地图|kàn dìtú|xem bản đồ
+北方的城市|běifāng de chéngshì|thành phố miền Bắc
+大城市|dà chéngshì|thành phố lớn
+漂亮的城市|piàoliang de chéngshì|thành phố đẹp
+北京市|Běijīng shì|thành phố Bắc Kinh
+南京市|Nánjīng shì|thành phố Nam Kinh
+上海市|Shànghǎi shì|thành phố Thượng Hải
+好懂|hǎo dǒng|dễ hiểu
+听懂|tīngdǒng|nghe hiểu
+看懂|kàndǒng|xem hiểu, đọc hiểu
+吃小吃|chī xiǎochī|ăn đồ ăn vặt
+好吃的小吃|hǎochī de xiǎochī|món ăn vặt ngon
+北京小吃|Běijīng xiǎochī|món ăn vặt Bắc Kinh
+闹了一个笑话|nàole yí gè xiàohua|gây ra một chuyện buồn cười
+闹过笑话|nàoguo xiàohua|từng gây ra chuyện buồn cười
+常闹笑话|cháng nào xiàohua|hay gây ra chuyện buồn cười
+说笑话|shuō xiàohua|kể chuyện cười
+一个笑话|yí gè xiàohua|một chuyện cười
+听笑话|tīng xiàohua|nghe chuyện cười
+跟朋友商量|gēn péngyou shāngliang|bàn bạc với bạn bè
+商量一下|shāngliang yíxià|bàn bạc một chút
+商量好了|shāngliang hǎo le|bàn bạc xong rồi
+负责订票|fùzé dìng piào|phụ trách đặt vé
+负责订宾馆|fùzé dìng bīnguǎn|phụ trách đặt khách sạn
+负责联系|fùzé liánxì|phụ trách liên hệ
+笑了|xiào le|cười rồi
+爱笑的人|ài xiào de rén|người hay cười
+哈哈大笑|hāhā dàxiào|cười ha hả
+只有硬座了|zhǐ yǒu yìngzuò le|chỉ còn ghế cứng thôi
+硬座票|yìngzuò piào|vé ghế cứng
+订硬座|dìng yìngzuò|đặt ghế cứng
+订软座票去天津|dìng ruǎnzuò piào qù Tiānjīn|đặt vé ghế mềm đi Thiên Tân
+软座票|ruǎnzuò piào|vé ghế mềm
+坐软座|zuò ruǎnzuò|ngồi ghế mềm
+一张座票|yì zhāng zuòpiào|một vé có chỗ ngồi
+这儿有座|zhèr yǒu zuò|ở đây có chỗ ngồi
+没有座|méiyǒu zuò|không có chỗ ngồi
+一张卧铺票|yì zhāng wòpù piào|một vé giường nằm
+订卧铺|dìng wòpù|đặt giường nằm
+卧铺票|wòpù piào|vé giường nằm
+硬卧比较便宜|yìngwò bǐjiào piányi|giường cứng khá rẻ
+硬卧票|yìngwò piào|vé giường cứng
+订硬卧|dìng yìngwò|đặt giường cứng
+软卧比较舒服|ruǎnwò bǐjiào shūfu|giường mềm khá thoải mái
+软卧票|ruǎnwò piào|vé giường mềm
+订软卧|dìng ruǎnwò|đặt giường mềm
+T235次|T235 cì|chuyến T235
+车次|chēcì|số hiệu chuyến tàu
+K2288次|K2288 cì|chuyến K2288
+早上出发|zǎoshang chūfā|xuất phát buổi sáng
+几点出发|jǐ diǎn chūfā|mấy giờ xuất phát
+明天出发|míngtiān chūfā|ngày mai xuất phát
+漂亮极了|piàoliang jí le|đẹp cực kỳ
+好极了|hǎo jí le|tốt cực kỳ
+高兴极了|gāoxìng jí le|vui cực kỳ
+很着急|hěn zháojí|rất sốt ruột
+着急回家|zháojí huí jiā|sốt ruột muốn về nhà
+不着急|bù zháojí|không vội
+心急|xīnjí|nóng ruột
+很急|hěn jí|rất gấp
+不急|bù jí|không vội
+住快捷酒店|zhù kuàijié jiǔdiàn|ở khách sạn bình dân
+订快捷酒店|dìng kuàijié jiǔdiàn|đặt khách sạn bình dân
+一家快捷酒店|yì jiā kuàijié jiǔdiàn|một khách sạn bình dân
+一家酒店|yì jiā jiǔdiàn|một khách sạn
+大酒店|dà jiǔdiàn|khách sạn lớn
+酒店的房间|jiǔdiàn de fángjiān|phòng của khách sạn
+联系学校|liánxì xuéxiào|liên hệ với trường
+跟老师联系|gēn lǎoshī liánxì|liên hệ với giáo viên
+电话联系|diànhuà liánxì|liên hệ qua điện thoại
+公司经理|gōngsī jīnglǐ|giám đốc công ty
+酒店经理|jiǔdiàn jīnglǐ|giám đốc khách sạn
+王经理|Wáng jīnglǐ|giám đốc Vương
+交通方便|jiāotōng fāngbiàn|giao thông thuận tiện
+交通不太方便|jiāotōng bú tài fāngbiàn|giao thông không tiện lắm
+市里的交通|shìlǐ de jiāotōng|giao thông trong thành phố
+住十星级酒店|zhù shí xīngjí jiǔdiàn|ở khách sạn mười sao
+十星级宾馆|shí xīngjí bīnguǎn|khách sạn mười sao
+要十星级|yào shí xīngjí|muốn loại mười sao
+五星级|wǔ xīngjí|năm sao
+三星级|sān xīngjí|ba sao
+四星级|sì xīngjí|bốn sao
+一个外星人|yí gè wàixīngrén|một người ngoài hành tinh
+像外星人|xiàng wàixīngrén|giống người ngoài hành tinh
+看见外星人|kànjiàn wàixīngrén|nhìn thấy người ngoài hành tinh
+很多要求|hěn duō yāoqiú|rất nhiều yêu cầu
+没有要求|méiyǒu yāoqiú|không có yêu cầu
+有要求|yǒu yāoqiú|có yêu cầu
+很不错|hěn búcuò|khá tốt
+工作不错|gōngzuò búcuò|công việc khá tốt
+写得不错|xiě de búcuò|viết khá tốt
+跟人开玩笑|gēn rén kāi wánxiào|đùa với người khác
+开玩笑的|kāi wánxiào de|nói đùa thôi
+别开玩笑|bié kāi wánxiào|đừng đùa
+在海边|zài hǎibiān|ở bờ biển
+海边的酒店|hǎibiān de jiǔdiàn|khách sạn ven biển
+去海边|qù hǎibiān|ra bờ biển
+一个单人间|yí gè dānrénjiān|một phòng đơn
+订单人间|dìng dānrénjiān|đặt phòng đơn
+没有单人间|méiyǒu dānrénjiān|không có phòng đơn
+三个双人间|sān gè shuāngrénjiān|ba phòng đôi
+订双人间|dìng shuāngrénjiān|đặt phòng đôi
+有双人间|yǒu shuāngrénjiān|có phòng đôi
+只好回家|zhǐhǎo huí jiā|đành về nhà
+只好订|zhǐhǎo dìng|đành đặt
+只好跟团|zhǐhǎo gēn tuán|đành đi theo đoàn
+很干净|hěn gānjìng|rất sạch
+干净极了|gānjìng jí le|sạch cực kỳ
+干净的房间|gānjìng de fángjiān|phòng sạch sẽ
+离开家|líkāi jiā|rời nhà
+离开学校|líkāi xuéxiào|rời trường
+离开酒店|líkāi jiǔdiàn|rời khách sạn
+离家|lí jiā|rời nhà
+离校|lí xiào|rời trường
+离店|lí diàn|rời khách sạn, trả phòng
+市中心|shì zhōngxīn|trung tâm thành phố
+在中心|zài zhōngxīn|ở trung tâm
+城市中心|chéngshì zhōngxīn|trung tâm thành phố`);
 const HZT=/[\u2e80-\u9fff\u3000-\u303f\uff00-\uffef\u2014\u2026]/,HZG=new RegExp(HZT.source+'+','g'),HZX='.hanzi,script,style,textarea';
 function hzNode(t){const s=t.nodeValue;if(!HZT.test(s))return;const f=document.createDocumentFragment();let k=0,m;HZG.lastIndex=0;
  while((m=HZG.exec(s))){if(m.index>k)f.append(s.slice(k,m.index));const e=document.createElement('span');e.className='hanzi';e.textContent=m[0];f.append(e);k=m.index+m[0].length}
