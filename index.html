@@ -676,7 +676,49 @@ const HD={};`你|亻 nhân đứng (người)|Người 亻 đứng trước mặ
 干|干 can (khô)
 净|冫 băng (nước đá)
 离|亠 đầu (nắp)
-中|丨 cổn (nét sổ)`.split('\n').forEach(l=>{const[c,...r]=l.split('|');HD[c]=r.join('|')});
+中|丨 cổn (nét sổ)
+早|日 nhật (mặt trời)
+上|一 nhất (số một)
+现|王 ngọc (ngọc)
+晚|日 nhật (mặt trời)
+点|灬 hỏa (lửa)
+半|十 thập (mười)
+里|里 lý (làng, dặm)
+号|口 khẩu (miệng)
+九|乙 ất (nét gập)
+月|月 nguyệt (trăng)
+明|日 nhật (mặt trời)
+日|日 nhật (mặt trời)
+午|十 thập (mười)
+下|一 nhất (số một)
+蛋|虫 trùng (sâu)
+糕|米 mễ (gạo)
+庆|广 nghiễm (mái nhà)
+课|讠 ngôn (lời nói)
+太|大 đại (to)
+起|走 tẩu (chạy)
+给|纟 mịch (sợi tơ)
+过|辶 sước (bước đi)
+祝|礻 kỳ (cúng tế)
+乐|丿 phiệt (nét phẩy)
+没|氵 thủy (nước)
+每|毋 vô (đừng, chớ)
+睡|目 mục (mắt)
+觉|见 kiến (thấy)
+般|舟 chu (thuyền)
+周|冂 quynh (khung)
+末|木 mộc (cây)
+候|亻 nhân đứng (người)
+床|广 nghiễm (mái nhà)
+或|戈 qua (giáo)
+者|耂 lão (người già)
+饭|饣 thực (ăn)
+泳|氵 thủy (nước)
+跑|足 túc (chân)
+步|止 chỉ (dừng)
+能|月 nhục (thịt, cơ thể)
+活|氵 thủy (nước)
+放|攵 phộc (đánh nhẹ)`.split('\n').forEach(l=>{const[c,...r]=l.split('|');HD[c]=r.join('|')});
 
 let WL=[];
 function hn(){WL=V.filter((v,i)=>EX[v.h]&&V.findIndex(x=>x.h==v.h)==i);$('#view').innerHTML=`<div class="wg">${WL.map((v,i)=>`<button class="wt" onclick="op(${i})"><span class="wh${v.h.length>2?' s':''}">${v.h}</span><span class="wp">${v.p}</span></button>`).join('')}</div><div id="md"></div>`}
@@ -1336,6 +1378,431 @@ DATA['0.1'].PH=phd(`张师傅|Zhāng shīfu|bác Trương
 三个哥哥|sān gè gēge|ba anh trai
 一个哥哥|yí gè gēge|một anh trai
 我的哥哥|wǒ de gēge|anh trai của tôi`);
+DATA['0.2']=(()=>{
+const V=`1|早上|zǎoshang|danh.|sáng sớm|早上好！；早上八点；明天早上
+2|现在|xiànzài|danh.|bây giờ, hiện tại|现在几点？；现在八点；现在是晚上
+3|晚上|wǎnshang|danh.|buổi tối|晚上好！；今天晚上；晚上八点
+4|点|diǎn|lượng.|giờ|中午十二点；几点；八点十分
+5|半|bàn|số.|rưỡi, một nửa|一点半；两点半；十点半
+6|那儿|nàr|đại.|chỗ đó, nơi đó|在那儿；你那儿；那儿的人
+6|那里|nàlǐ|đại.|chỗ đó, nơi đó|在那里；那里的老师；那里有人
+7|号|hào|lượng.|ngày|12号；几号；一号
+8|星期|xīngqī|danh.|tuần, thứ|一个星期；星期二；星期几
+8|星期一|xīngqīyī|danh.|thứ 2|明天是星期一。；星期一上午；每个星期一
+9|九月|jiǔ yuè|danh.|tháng 9|今天九月三十号。；九月一号；九月二十号
+9|月|yuè|danh.|tháng|一个月；这个月；十二月
+10|明天|míngtiān|danh.|ngày mai|明天十月一号；明天星期几；明天上午
+10|天|tiān|lượng.|ngày|来中国三天了；一天；两天
+10|今天|jīntiān|danh.|hôm nay|今天几号；今天星期几；今天不上课
+11|生日|shēngrì|danh.|sinh nhật|我的生日；生日快乐；明天是我的生日
+12|中午|zhōngwǔ|danh.|buổi trưa|今天中午；昨天中午；中午吃饭
+12|午|wǔ||buổi trưa|上午；中午；下午
+12|上午|shàngwǔ|danh.|buổi sáng|上午有课；上午八点；今天上午
+12|下午|xiàwǔ|danh.|buổi chiều|下午上课；下午三点；明天下午
+13|吃|chī|động.|ăn|吃饭；吃什么；不吃
+14|蛋糕|dàngāo|danh.|bánh bông lan|吃蛋糕；生日蛋糕；一个蛋糕
+15|还是|háishi|liên.|hay|早上还是晚上；上午还是下午；你是学生还是老师
+16|国庆节|Guóqìng Jié|danh.|Lễ Quốc Khánh|中国的国庆节；国庆节快乐；国庆节是十月一号
+16|节|jié||lễ|春节；中秋节；国庆节
+17|上课|shàngkè|động.|đi học|上专业课；今天上课；上午上课
+17|课|kè|danh.|tiết học, môn học|汉语课；有课；专业课
+17|下课|xiàkè|động.|tan lớp|几点下课；下课了；十二点下课
+18|太|tài|phó.|quá|太好了；太高兴了；不太好
+19|一起|yìqǐ|phó.|cùng nhau|一起学习；一起吃饭；一起上课
+20|给|gěi|giới.|đưa, cho|给你过生日；给我；给他们
+21|过|guò|động.|đón, trải qua|过生日；过节；过年
+22|祝|zhù|động.|chúc|祝你快乐；祝你们快乐；祝你生日快乐
+23|快乐|kuàilè|tính.|vui vẻ|生日快乐；很快乐；快乐的一天
+24|没有|méiyǒu|động.|không có|没有人；没有课；没有朋友
+25|每天|měitiān||mỗi ngày|每天上课；每天吃饭；每天起床
+25|每|měi|đại.|mỗi, từng|每个月；每年；每个星期
+26|睡觉|shuìjiào|động.|ngủ|睡午觉；睡一觉；几点睡觉
+26|睡|shuì|động.|ngủ|几点睡；不睡；睡吧
+27|一般|yìbān|tính.|thông thường|一般八点上课；一般几点起床；一般不吃早饭
+28|周末|zhōumò|danh.|cuối tuần|周末不上课；这个周末；每个周末
+29|时候|shíhou|danh.|lúc|上课的时候；什么时候；吃饭的时候
+29|时|shí|danh.|lúc|上课时；吃饭时；睡觉时
+30|那|nà||vậy, như vậy|那你呢？；那明天呢？；那好吧
+31|起床|qǐchuáng||thức dậy, đứng dậy|几点起床；起床了；不起床
+31|起|qǐ|động.|thức dậy, đứng dậy|早起；七点起；几点起
+31|床|chuáng|danh.|giường|一张床；我的床；两张床
+32|或者|huòzhě|liên.|hoặc|今天或者明天；上午或者下午；星期一或者星期二
+33|有时候|yǒu shíhou|phó.|có lúc, đôi khi|有时候上课；有时候不上课；有时候吃早饭
+34|早饭|zǎofàn|danh.|bữa sáng|吃早饭；不吃早饭；早饭和午饭
+34|饭|fàn|danh.|bữa ăn|做饭；吃饭；不吃饭
+34|午饭|wǔfàn|danh.|bữa trưa|吃午饭；在公司吃午饭；午饭和晚饭
+34|晚饭|wǎnfàn|danh.|bữa tối|吃晚饭；做晚饭；在家吃晚饭
+35|游泳|yóuyǒng|động.|bơi lội|每天游泳；不游泳；一起游泳
+36|跑步|pǎobù|động.|chạy bộ|跑一个小时步；每天跑步；一起跑步
+36|跑|pǎo|động.|chạy|跑步；不跑；一起跑
+37|能|néng|động.|có thể|不能；不能上课；能说汉语
+38|说|shuō|động.|nói|说一说；说汉语；不说
+39|生活|shēnghuó|danh.|cuộc sống|我的生活；生活很好；生活很快乐
+40|放心|fàngxīn|động.|yên tâm|请放心吧！；放心吧；不放心`.split('\n').map(l=>{const[n,h,p,t,m,e]=l.split('|');return{n,h,p,t,m,e}});
+const F=`现在几＿＿？|点|岁,口,课|Hỏi giờ hiện tại.
+今天九月三十＿＿。|号|点,岁,口|Hôm nay là ngày 30 tháng 9.
+明天是星期＿＿？|几|号,点,月|Hỏi ngày mai là thứ mấy.
+你的生日是几＿＿几号？|月|点,天,岁|Hỏi sinh nhật là tháng mấy, ngày mấy.
+现在是十二点＿＿。|半|岁,号,月|Bây giờ là 12 giờ rưỡi.
+你上午上课＿＿下午上课？|还是|或者,太,给|Hỏi chọn một trong hai: buổi sáng hay buổi chiều.
+我周末游泳＿＿跑步。|或者|还是,太,给|Câu trần thuật: bơi hoặc chạy bộ.
+明天是我的生日，朋友们一起＿＿我过生日。|给|太,吃,有|Bạn bè cùng tổ chức sinh nhật cho tôi.
+老师说：“祝你们生日＿＿！”|快乐|蛋糕,星期,时候|Thầy giáo nói: “Chúc các em sinh nhật vui vẻ!”
+我们一起吃生日＿＿。|蛋糕|周末,星期,时候|Chúng tôi cùng ăn bánh sinh nhật.
+下午＿＿课，我在家。|没有|还是,或者,一起|Buổi chiều không có tiết, tôi ở nhà.
+我上课的＿＿，不吃饭。|时候|星期,号,生日|Lúc đi học tôi không ăn cơm.`.split('\n');
+const G=[
+['今天几月几号？今天星期几？','(年 +) 月 + 日 / 号；星期 + 一 ~ 六 / 日 (天)；几月几号？星期几？','Ngày tháng nói từ lớn đến nhỏ: năm + tháng + ngày. Trong khẩu ngữ 日 thường nói là 号. Hỏi bằng 几: 几月 (tháng mấy), 几号 (ngày mấy), 星期几 (thứ mấy). Chủ nhật là 星期日, 星期天 hoặc 周日.','今天几月几号？|Jīntiān jǐ yuè jǐ hào?|Hôm nay ngày mấy tháng mấy?;;今天是九月三十号，星期一。|Jīntiān shì jiǔ yuè sānshí hào, xīngqīyī.|Hôm nay là ngày 30 tháng 9, thứ 2.;;明天星期几？|Míngtiān xīngqī jǐ?|Ngày mai thứ mấy?;;二〇二六年三月二十一日|Èr líng èr liù nián sān yuè èrshíyī rì|Ngày 21 tháng 3 năm 2026','Thứ tự ngược với tiếng Việt: tiếng Trung nói năm → tháng → ngày, tiếng Việt nói ngày → tháng → năm. Không có 星期七; số trong 星期 kém tiếng Việt 1 đơn vị: 星期一 là thứ 2, 星期二 là thứ 3, … 星期六 là thứ 7.'],
+['上个月、这个月、下个月','上 / 这 / 下 + (个) + 月 / 星期 / 学期；数 + (个) + 月 / 星期','Cùng một đơn vị thời gian: 上 chỉ quá khứ (trước), 这 chỉ hiện tại (này), 下 chỉ tương lai (sau). Nói khoảng thời gian dùng số + đơn vị: 一年, 一天, 一个月, 一个星期.','上个月|shàng gè yuè|tháng trước;;这个星期|zhège xīngqī|tuần này;;下个学期|xià gè xuéqī|học kỳ sau;;昨天、今天、明天|zuótiān, jīntiān, míngtiān|hôm qua, hôm nay, ngày mai;;去年、今年、明年|qùnián, jīnnián, míngnián|năm ngoái, năm nay, năm sau;;一个星期|yí gè xīngqī|một tuần (khoảng thời gian)','月 và 学期 bắt buộc có 个: 上个月, 这个学期. 星期 có thể bỏ 个 (上星期) hoặc dùng 周 (上周, 这周, 下周). 年 và 天 không dùng 个: 一年, 一天, không nói 一个年.'],
+['现在几点？','数 + 点 (+ 数 + 分)；半；一刻 / 三刻；差 + … + 分 / 刻 + … + 点','Giờ chẵn: số + 点 (2:00 两点). 半 là 30 phút (2:30 两点半). 刻 là 15 phút: 5:15 五点一刻, 5:45 五点三刻. 分 là phút: 7:10 七点十分. Dưới 10 phút thêm 零: 8:02 八点零二分. 差 là kém: 5:45 差一刻六点, 8:55 差五分九点.','现在几点？|Xiànzài jǐ diǎn?|Bây giờ mấy giờ?;;现在两点半。|Xiànzài liǎng diǎn bàn.|Bây giờ là hai giờ rưỡi.;;现在五点一刻。|Xiànzài wǔ diǎn yí kè.|Bây giờ là năm giờ mười lăm.;;现在八点零二分。|Xiànzài bā diǎn líng èr fēn.|Bây giờ là tám giờ hai phút.;;现在差五分九点。|Xiànzài chà wǔ fēn jiǔ diǎn.|Bây giờ là chín giờ kém năm phút.','Giờ nói trước, phút nói sau (八点十分). Với 差, phút đứng trước giờ, ngược với tiếng Việt “9 giờ kém 5”: 差五分九点. 现在 + giờ + 了 báo giờ đã đến: 现在八点了。 “分 / 点” chỉ thời điểm, “分钟 / 小时” chỉ khoảng thời gian: 八点零六分 khác 六分钟.'],
+['二 và 两','二: số đếm, số thứ tự, tháng；两 + lượng từ','Khi đọc số riêng lẻ hoặc dùng làm số thứ tự thì dùng 二 (一、二、三；二月). Khi kết hợp với lượng từ tạo thành cụm số lượng thì dùng 两 (两个、两点).','二月|èr yuè|tháng 2;;星期二|xīngqī’èr|thứ 3;;两点|liǎng diǎn|2 giờ;;两个孩子|liǎng gè háizi|hai đứa trẻ;;十二点|shí’èr diǎn|12 giờ','Không nói 二点, 二个孩子. Nhưng trong số ghép như 十二, 二十 vẫn dùng 二: 十二点, 二十岁. 两点 là 2:00 hoặc 14:00, còn 两个小时 là khoảng thời gian 2 tiếng.'],
+['(是) a 还是 b ？','(是) + a + 还是 + b ？；不知道 + (是) + a + 还是 + b','Đưa ra hai khả năng a và b để người nghe chọn một, thường dùng trong câu hỏi. Cũng dùng sau 不知道 (không biết là a hay b).','马克是美国人还是加拿大人？|Mǎkè shì Měiguó rén háishi Jiānádà rén?|Mark là người Mỹ hay người Canada?;;八点上课还是八点半上课？|Bā diǎn shàngkè háishi bā diǎn bàn shàngkè?|Tám giờ vào học hay tám rưỡi vào học?;;我不知道他是美国人还是英国人。|Wǒ bù zhīdào tā shì Měiguó rén háishi Yīngguó rén.|Tôi không biết anh ấy là người Mỹ hay người Anh.','Câu có 还是 không thêm 吗: không nói 你是老师还是学生吗. Trả lời chọn thẳng một vế: 我是学生. 还是 dùng trong câu hỏi hoặc sau 不知道, không dùng 或者.'],
+['你几点 / 什么时候下课？','S + [giờ] + V；S + 几点 / 什么时候 + V ？','Từ chỉ thời gian của hành động đặt trước động từ (sau chủ ngữ). Hỏi thời gian của hành động dùng 几点 hoặc 什么时候, trả lời bằng giờ cụ thể.','你几点下课？|Nǐ jǐ diǎn xiàkè?|Bạn mấy giờ tan học?;;你什么时候起床？|Nǐ shénme shíhou qǐchuáng?|Khi nào bạn thức dậy?;;我中午十一点起床。|Wǒ zhōngwǔ shíyī diǎn qǐchuáng.|Tôi dậy lúc 11 giờ trưa.;;我下午四点下课。|Wǒ xiàwǔ sì diǎn xiàkè.|Bốn giờ chiều tôi tan học.','Giờ đứng trước động từ, không đặt sau: không nói 我起床十一点, phải nói 我十一点起床. Thứ tự: chủ ngữ + buổi trong ngày + giờ + động từ. 什么时候 hỏi chung “khi nào” nên có thể trả lời bằng ngày, buổi hoặc giờ; 几点 chỉ hỏi giờ.'],
+['每天 / 一般 / 有时候 + [giờ] + V','S + 每天 / 一般 / 有时候 + [giờ] + V；S + 每天 / 一般 + 几点 + V ？','Nói giờ của hoạt động thường ngày: 每天 (mỗi ngày), 一般 (thông thường), 有时候 (có lúc, đôi khi). Hỏi giờ giấc thường ngày: 你每天 / 一般几点睡觉？','你每天几点睡觉？|Nǐ měitiān jǐ diǎn shuìjiào?|Mỗi ngày bạn mấy giờ đi ngủ?;;我每天六点半起床。|Wǒ měitiān liù diǎn bàn qǐchuáng.|Mỗi ngày tôi dậy lúc sáu rưỡi.;;我一般十一点睡觉。|Wǒ yìbān shíyī diǎn shuìjiào.|Tôi thường đi ngủ lúc mười một giờ.;;我有时候晚上八点游泳。|Wǒ yǒu shíhou wǎnshang bā diǎn yóuyǒng.|Có lúc tôi bơi vào tám giờ tối.','Các từ chỉ tần suất đứng trước giờ và động từ: 我每天六点半起床, không nói 我六点半起床每天. Muốn nêu hai tình huống dùng cặp “有时候……，有时候……”: 我有时候跑步，有时候游泳。'],
+['a 或者 b','a + 或者 + b','Nêu lựa chọn trong phạm vi hai phương án a hoặc b, dùng trong câu trần thuật.','我们星期一或者星期二下午上课。|Wǒmen xīngqīyī huòzhě xīngqī’èr xiàwǔ shàngkè.|Chúng tôi học vào chiều thứ 2 hoặc thứ 3.;;我一般跑步或者游泳。|Wǒ yìbān pǎobù huòzhě yóuyǒng.|Tôi thường chạy bộ hoặc bơi.;;他一般十点或者十一点睡觉。|Tā yìbān shí diǎn huòzhě shíyī diǎn shuìjiào.|Anh ấy thường đi ngủ lúc mười giờ hoặc mười một giờ.','还是 dùng trong câu hỏi hoặc sau 不知道, 或者 dùng trong câu trần thuật. Tiếng Việt đều dịch là “hay / hoặc” nên dễ nhầm: 你上午上课还是下午上课？ nhưng 我上午或者下午上课。'],
+['……的时候 / ……时','V + 的时候 / V + 时；有时候 + [giờ] + V','时候 chỉ một khoảng thời gian hoặc một thời điểm. “……的时候” có thể nói gọn thành “……时”. Cặp 有时候……有时候…… nêu hai tình huống xảy ra luân phiên.','吃饭的时候|chīfàn de shíhou|lúc ăn cơm;;吃饭时|chīfàn shí|lúc ăn cơm (nói gọn);;三十岁的时候|sānshí suì de shíhou|lúc 30 tuổi;;我上课的时候一般不吃饭。|Wǒ shàngkè de shíhou yìbān bù chīfàn.|Lúc đi học tôi thường không ăn cơm.;;我有时候跑步，有时候游泳。|Wǒ yǒu shíhou pǎobù, yǒu shíhou yóuyǒng.|Có lúc tôi chạy bộ, có lúc tôi bơi.','……的时候 đứng sau sự việc làm mốc thời gian: 吃饭的时候 (khi ăn cơm), không đảo thành 的时候吃饭. Khi nói gọn bằng 时 thì bỏ 的: 吃饭时.'],
+['早上好！晚上好！','thời điểm trong ngày + 好！','Chào hỏi khi gặp nhau vào một thời điểm trong ngày: thời điểm + 好. Buổi sáng có thể nói gọn 早！ hoặc 您早！.','早上好！|Zǎoshang hǎo!|Chào buổi sáng!;;晚上好！|Wǎnshang hǎo!|Chào buổi tối!;;下午好！|Xiàwǔ hǎo!|Chào buổi chiều!;;老师，早！|Lǎoshī, zǎo!|Chào thầy (cô) ạ!','Lời chào phải khớp với thời điểm của người nói. Trong bài khóa, mẹ chào 早上好 nhưng bên Trung Quốc đang là buổi tối nên Mark hỏi lại. 你好 (Bài 1) dùng được ở mọi thời điểm.'],
+['Biến điệu: thanh 3, 一 và 不','thanh 3 + thanh 3 → thanh 2 + thanh 3；不 + thanh 4 → bú；一 + thanh 4 → yí；一 + thanh 1 / 2 / 3 → yì','Hai thanh 3 đứng liền nhau: âm tiết đầu đọc thành thanh 2. Thanh 3 đứng trước thanh 1, 2, 4 hoặc phần lớn thanh nhẹ chỉ đọc nửa thanh 3. 不 đứng trước thanh 4 đọc là bú. 一 đứng trước thanh 4 đọc là yí; đứng trước thanh 1, 2, 3 đọc là yì.','你好|nǐ hǎo → ní hǎo|xin chào (thanh 3 + thanh 3);;很好|hěn hǎo → hén hǎo|rất tốt;;不是|bù shì → bú shì|không phải;;一个|yī gè → yí gè|một cái;;一天|yī tiān → yì tiān|một ngày;;一起|yī qǐ → yìqǐ|cùng nhau','Sách vẫn ghi pinyin theo thanh gốc (nǐ hǎo) nhưng khi nói phải đọc biến điệu. 不 đứng trước thanh 1, 2, 3 vẫn đọc bù (不吃, 不学, 不好). 一 khi đếm số hoặc chỉ ngày, thứ (一号, 星期一) giữ nguyên yī.']];
+const GA=`你的生日是几月几＿＿？|号|点,天,岁|Hỏi sinh nhật là ngày mấy tháng mấy.
+明天星期＿＿？|几|号,点,月|Hỏi ngày mai là thứ mấy.
+现在是两＿＿半。|点|个,号,月|Bây giờ là hai giờ rưỡi.
+现在＿＿五分九点。|差|零,半,太|Bây giờ là chín giờ kém năm phút.
+现在八点＿＿二分。|零|差,半,太|Bây giờ là tám giờ hai phút.
+你＿＿几点睡觉？|每天|还是,或者,太|Hỏi giờ đi ngủ mỗi ngày.
+我周末有时候游泳，＿＿时候跑步。|有|没,不,太|Có lúc tôi bơi, có lúc tôi chạy bộ.
+你是学生＿＿老师？|还是|或者,都,吗|Hỏi người nghe chọn một trong hai.
+我一般十点＿＿十一点睡觉。|或者|还是,吗,都|Câu trần thuật: thường 10 giờ hoặc 11 giờ.
+我不知道他今天来＿＿明天来。|还是|或者,都,吗|Sau 不知道, nêu hai khả năng.
+这个＿＿我有三天课。|星期|号,点,生日|Tuần này tôi có ba ngày có tiết.`.split('\n');
+const GB=`今天星期七。|Sai|Không có 星期七. Chủ nhật nói 星期日, 星期天 hoặc 周日.
+明天是星期天。|Đúng|Đúng: 星期天 là Chủ nhật.
+现在二点。|Sai|Giờ chẵn phải nói 两点: 2:00 là 两点, không nói 二点.
+现在八点零二分。|Đúng|Đúng: phút lẻ dưới 10 thêm 零, 8:02 là 八点零二分.
+差一刻六点是五点四十五分。|Đúng|Đúng: 一刻 là 15 phút, 差一刻六点 là 5:45.
+我的生日是十月一号。|Đúng|Đúng: nói ngày tháng theo thứ tự tháng + ngày (số).
+两月我有课。|Sai|Tháng 2 là 二月, không phải 两月. 二 dùng cho tháng và số thứ tự.
+你是老师还是学生吗？|Sai|Câu có 还是 không thêm 吗: 你是老师还是学生？
+我一般跑步还是游泳。|Sai|Câu trần thuật dùng 或者: 我一般跑步或者游泳。
+我起床七点。|Sai|Giờ đứng trước động từ: 我七点起床。
+我每天起床六点半。|Sai|每天 và giờ đứng trước động từ: 我每天六点半起床。
+我有时候跑步，有时候游泳。|Đúng|Đúng: 有时候……有时候…… nêu hai tình huống luân phiên.
+不是 → <span class=pinyin>bù shì</span>|Sai|不 đứng trước thanh 4 (shì) đọc thành thanh 2: bú shì.
+一天 → <span class=pinyin>yì tiān</span>|Đúng|Đúng: 一 đứng trước thanh 1 (tiān) đọc là yì.
+一个 → <span class=pinyin>yì gè</span>|Sai|一 đứng trước thanh 4 (gè) phải đọc là yí: yí gè.`.split('\n');
+const GC=`我的生日是十月一号。|你的生日是几月几号？
+明天星期六。|明天星期几？
+现在八点半。|现在几点？
+我一般十一点睡觉。|你一般几点睡觉？
+我每天六点半起床。|你每天几点起床？
+我下午四点下课。|你几点下课？
+我们上午上课。|你们上午上课还是下午上课？
+我有时候游泳，有时候跑步。|你周末游泳还是跑步？`.split('\n');
+const RD=[{t:'Bài khóa 1',L:`妈妈：早上好。
+马克：早上好？现在是晚上八点半。
+妈妈：对对对，中国现在是晚上。你那儿几号？星期几？
+马克：九月三十号，星期一。
+妈妈：明天是你的生日。你中午吃蛋糕还是晚上吃蛋糕？
+马克：明天也是中国的国庆节，我不上课，中午吃吧。
+妈妈：太好了！明天我们一起给你过生日，祝你生日快乐。`,Q:`美国现在是早上还是晚上？|早上|晚上,中午,下午
+马克那儿现在几点？|晚上八点半|早上八点半,晚上八点,晚上九点半
+马克的生日是几月几号？|十月一号|九月三十号,十月三十号,九月一号
+明天是中国的什么节？|国庆节|春节,中秋节,母亲节
+马克中午吃蛋糕还是晚上吃蛋糕？|中午|晚上,早上,下午
+明天星期几？|星期二|星期一,星期三,星期日`},
+{t:'Bài khóa 2',L:`杰希：你每天几点睡觉？
+阿里：我一般十一点睡，周末两点睡。
+杰希：两点睡？那你什么时候起床？
+阿里：中午或者下午。你呢？
+杰希：我每天六点半起床，七点吃早饭，上午学汉语，下午有时候游泳，有时候跑步，六点半吃晚饭，十点半睡觉。`,Q:`阿里一般几点睡觉？|十一点|十点,十二点,两点
+阿里周末几点睡觉？|两点|十一点,十二点,十点
+阿里周末什么时候起床？|中午或者下午|早上或者上午,上午或者晚上,下午或者晚上
+杰希几点起床？|六点半|七点,十点半,十一点
+杰希几点吃早饭？|七点|六点半,八点,十一点
+杰希上午做什么？|学汉语|游泳,跑步,吃早饭
+杰希下午做什么？|有时候游泳，有时候跑步|每天都游泳,每天都跑步,学汉语
+杰希几点睡觉？|十点半|十一点,两点,六点半`}];
+const RP=[`Zǎoshang hǎo.
+Zǎoshang hǎo? Xiànzài shì wǎnshang bā diǎn bàn.
+Duì duì duì, Zhōngguó xiànzài shì wǎnshang. Nǐ nàr jǐ hào? Xīngqī jǐ?
+Jiǔ yuè sānshí hào, xīngqīyī.
+Míngtiān shì nǐ de shēngrì. Nǐ zhōngwǔ chī dàngāo háishi wǎnshang chī dàngāo?
+Míngtiān yě shì Zhōngguó de Guóqìng Jié, wǒ bú shàngkè, zhōngwǔ chī ba.
+Tài hǎo le! Míngtiān wǒmen yìqǐ gěi nǐ guò shēngrì, zhù nǐ shēngrì kuàilè.`,`Nǐ měitiān jǐ diǎn shuìjiào?
+Wǒ yìbān shíyī diǎn shuì, zhōumò liǎng diǎn shuì.
+Liǎng diǎn shuì? Nà nǐ shénme shíhou qǐchuáng?
+Zhōngwǔ huòzhě xiàwǔ. Nǐ ne?
+Wǒ měitiān liù diǎn bàn qǐchuáng, qī diǎn chī zǎofàn, shàngwǔ xué Hànyǔ, xiàwǔ yǒu shíhou yóuyǒng, yǒu shíhou pǎobù, liù diǎn bàn chī wǎnfàn, shí diǎn bàn shuìjiào.`].map(x=>x.split('\n'));
+const LI=`今天是九月三十号，星期一。|Hôm nay là ngày mấy, thứ mấy?|Ngày 30 tháng 9 (thứ 2)|Ngày 30 tháng 9 (thứ 3),Ngày 13 tháng 9 (thứ 2),Ngày 30 tháng 10 (thứ 7)
+现在是下午三点半。|Bây giờ là mấy giờ?|3 giờ rưỡi chiều|3 giờ 15 chiều,2 giờ rưỡi chiều,3 giờ rưỡi sáng
+明天是十月一号，是我的生日。|Sinh nhật của người nói là khi nào?|Ngày mai|Hôm nay,Hôm qua,Tuần sau
+我一般十一点睡觉，周末两点睡觉。|Cuối tuần người nói mấy giờ đi ngủ?|2 giờ|11 giờ,12 giờ,10 giờ
+我每天六点半起床，七点吃早饭。|Người nói ăn sáng lúc mấy giờ?|7 giờ|6 giờ rưỡi,8 giờ,11 giờ
+我们上午八点上课，十二点下课。|Họ tan học lúc mấy giờ?|12 giờ|8 giờ,2 giờ,10 giờ
+我下午有时候游泳，有时候跑步。|Buổi chiều người nói làm gì?|Có lúc bơi, có lúc chạy bộ|Ngày nào cũng bơi,Ngày nào cũng chạy bộ,Không bơi cũng không chạy bộ
+你上午上课还是下午上课？|Câu hỏi này hỏi gì?|Học buổi sáng hay buổi chiều|Mấy giờ vào học,Học môn gì,Có đi học hay không
+我周末不上课，一般睡觉或者游泳。|Cuối tuần người nói thường làm gì?|Ngủ hoặc bơi|Ngủ và bơi,Đi học hoặc bơi,Chạy bộ hoặc bơi
+现在两点一刻。|Bây giờ là mấy giờ?|2 giờ 15|2 giờ 45,1 giờ 15,2 giờ 30
+今天星期六，明天星期天，我们都不上课。|Ngày mai là thứ mấy?|Chủ nhật|Thứ 7,Thứ 2,Thứ 6`.split('\n');
+const S=`你 每天 几点 睡觉|你每天几点睡觉？|Mỗi ngày bạn mấy giờ đi ngủ?|Nǐ měitiān jǐ diǎn shuìjiào?
+现在 几点|现在几点？|Bây giờ mấy giờ?|Xiànzài jǐ diǎn?
+今天 几 月 几 号|今天几月几号？|Hôm nay ngày mấy tháng mấy?|Jīntiān jǐ yuè jǐ hào?
+明天 星期 几|明天星期几？|Ngày mai thứ mấy?|Míngtiān xīngqī jǐ?
+我 的 生日 是 十 月 一 号|我的生日是十月一号。|Sinh nhật của tôi là ngày 1 tháng 10.|Wǒ de shēngrì shì shí yuè yī hào.
+明天 是 我 的 生日|明天是我的生日。|Ngày mai là sinh nhật của tôi.|Míngtiān shì wǒ de shēngrì.
+现在 两 点 半|现在两点半。|Bây giờ là hai giờ rưỡi.|Xiànzài liǎng diǎn bàn.
+我 每天 六 点 半 起床|我每天六点半起床。|Mỗi ngày tôi dậy lúc sáu rưỡi.|Wǒ měitiān liù diǎn bàn qǐchuáng.
+我 一般 十一 点 睡觉|我一般十一点睡觉。|Tôi thường đi ngủ lúc mười một giờ.|Wǒ yìbān shíyī diǎn shuìjiào.
+你 上午 上课 还是 下午 上课|你上午上课还是下午上课？|Bạn học buổi sáng hay buổi chiều?|Nǐ shàngwǔ shàngkè háishi xiàwǔ shàngkè?
+我 一般 跑步 或者 游泳|我一般跑步或者游泳。|Tôi thường chạy bộ hoặc bơi.|Wǒ yìbān pǎobù huòzhě yóuyǒng.
+我 有时候 跑步 有时候 游泳|我有时候跑步，有时候游泳。|Có lúc tôi chạy bộ, có lúc tôi bơi.|Wǒ yǒu shíhou pǎobù, yǒu shíhou yóuyǒng.
+我们 一起 给 你 过 生日|我们一起给你过生日。|Chúng tôi cùng tổ chức sinh nhật cho bạn.|Wǒmen yìqǐ gěi nǐ guò shēngrì.`.split('\n').map(l=>l.split('|'));
+const EX={};`早上|现在是早上七点半。|Xiànzài shì zǎoshang qī diǎn bàn.|Bây giờ là bảy giờ rưỡi sáng.
+现在|现在我在中国学习汉语。|Xiànzài wǒ zài Zhōngguó xuéxí Hànyǔ.|Bây giờ tôi đang học tiếng Trung ở Trung Quốc.
+晚上|我晚上在家吃饭。|Wǒ wǎnshang zài jiā chīfàn.|Buổi tối tôi ăn cơm ở nhà.
+点|我下午三点上课。|Wǒ xiàwǔ sān diǎn shàngkè.|Ba giờ chiều tôi vào học.
+半|现在是九点半。|Xiànzài shì jiǔ diǎn bàn.|Bây giờ là chín giờ rưỡi.
+那儿|我的朋友在那儿工作。|Wǒ de péngyou zài nàr gōngzuò.|Bạn tôi làm việc ở đó.
+那里|他的家在那里。|Tā de jiā zài nàlǐ.|Nhà anh ấy ở đó.
+号|我朋友的生日是五月三号。|Wǒ péngyou de shēngrì shì wǔ yuè sān hào.|Sinh nhật bạn tôi là ngày 3 tháng 5.
+星期|这个星期你有课吗？|Zhège xīngqī nǐ yǒu kè ma?|Tuần này bạn có tiết học không?
+星期一|我星期一没有课。|Wǒ xīngqīyī méiyǒu kè.|Thứ 2 tôi không có tiết học.
+九月|我们九月上课。|Wǒmen jiǔ yuè shàngkè.|Chúng tôi vào học tháng 9.
+月|我来中国两个月了。|Wǒ lái Zhōngguó liǎng gè yuè le.|Tôi đến Trung Quốc được hai tháng rồi.
+明天|明天我不上课。|Míngtiān wǒ bú shàngkè.|Ngày mai tôi không đi học.
+天|我一个星期上五天课。|Wǒ yí gè xīngqī shàng wǔ tiān kè.|Một tuần tôi học năm ngày.
+今天|今天是我朋友的生日。|Jīntiān shì wǒ péngyou de shēngrì.|Hôm nay là sinh nhật bạn tôi.
+生日|你的生日是几月几号？|Nǐ de shēngrì shì jǐ yuè jǐ hào?|Sinh nhật bạn là ngày mấy tháng mấy?
+中午|我中午在公司吃饭。|Wǒ zhōngwǔ zài gōngsī chīfàn.|Buổi trưa tôi ăn cơm ở công ty.
+午|我上午有课，下午没有课。|Wǒ shàngwǔ yǒu kè, xiàwǔ méiyǒu kè.|Buổi sáng tôi có tiết, buổi chiều không có.
+上午|我们上午学汉语。|Wǒmen shàngwǔ xué Hànyǔ.|Buổi sáng chúng tôi học tiếng Trung.
+下午|我们下午不上课。|Wǒmen xiàwǔ bú shàngkè.|Buổi chiều chúng tôi không đi học.
+吃|爷爷在家吃饭。|Yéye zài jiā chīfàn.|Ông nội ăn cơm ở nhà.
+蛋糕|这个蛋糕很可爱。|Zhège dàngāo hěn kě’ài.|Cái bánh này rất đáng yêu.
+还是|他是老师还是医生？|Tā shì lǎoshī háishi yīshēng?|Anh ấy là giáo viên hay bác sĩ?
+国庆节|国庆节我不上课。|Guóqìng Jié wǒ bú shàngkè.|Lễ Quốc Khánh tôi không đi học.
+节|春节我在家过。|Chūn Jié wǒ zài jiā guò.|Tết tôi đón ở nhà.
+上课|我们八点上课。|Wǒmen bā diǎn shàngkè.|Tám giờ chúng tôi vào học.
+课|他今天没有课。|Tā jīntiān méiyǒu kè.|Hôm nay anh ấy không có tiết học.
+下课|我们下午四点下课。|Wǒmen xiàwǔ sì diǎn xiàkè.|Bốn giờ chiều chúng tôi tan học.
+太|你的妹妹太可爱了！|Nǐ de mèimei tài kě’ài le!|Em gái bạn dễ thương quá!
+一起|我们一起给他过生日吧。|Wǒmen yìqǐ gěi tā guò shēngrì ba.|Chúng ta cùng tổ chức sinh nhật cho anh ấy nhé.
+给|妈妈给我一个蛋糕。|Māma gěi wǒ yí gè dàngāo.|Mẹ cho tôi một cái bánh.
+过|我在中国过生日。|Wǒ zài Zhōngguó guò shēngrì.|Tôi đón sinh nhật ở Trung Quốc.
+祝|祝你和你的家人快乐！|Zhù nǐ hé nǐ de jiārén kuàilè!|Chúc bạn và gia đình bạn vui vẻ!
+快乐|我们都很快乐。|Wǒmen dōu hěn kuàilè.|Chúng tôi đều rất vui vẻ.
+没有|我没有哥哥。|Wǒ méiyǒu gēge.|Tôi không có anh trai.
+每天|我每天都在家吃早饭。|Wǒ měitiān dōu zài jiā chī zǎofàn.|Ngày nào tôi cũng ăn sáng ở nhà.
+每|每个星期我都有汉语课。|Měi gè xīngqī wǒ dōu yǒu Hànyǔ kè.|Tuần nào tôi cũng có tiết tiếng Trung.
+睡觉|我哥哥十一点睡觉。|Wǒ gēge shíyī diǎn shuìjiào.|Anh trai tôi mười một giờ đi ngủ.
+睡|我爷爷晚上九点睡。|Wǒ yéye wǎnshang jiǔ diǎn shuì.|Ông nội tôi chín giờ tối đi ngủ.
+一般|我一般七点起床。|Wǒ yìbān qī diǎn qǐchuáng.|Tôi thường bảy giờ dậy.
+周末|周末我和朋友一起游泳。|Zhōumò wǒ hé péngyou yìqǐ yóuyǒng.|Cuối tuần tôi và bạn cùng đi bơi.
+时候|我睡觉的时候，他还在工作。|Wǒ shuìjiào de shíhou, tā hái zài gōngzuò.|Lúc tôi đi ngủ, anh ấy vẫn còn làm việc.
+时|我们上课时都说汉语。|Wǒmen shàngkè shí dōu shuō Hànyǔ.|Lúc học chúng tôi đều nói tiếng Trung.
+那|那你一般几点睡觉？|Nà nǐ yìbān jǐ diǎn shuìjiào?|Vậy bạn thường mấy giờ đi ngủ?
+起床|我周末十点起床。|Wǒ zhōumò shí diǎn qǐchuáng.|Cuối tuần tôi mười giờ thức dậy.
+起|我爷爷每天早上六点起。|Wǒ yéye měitiān zǎoshang liù diǎn qǐ.|Ông nội tôi mỗi sáng sáu giờ dậy.
+床|他的床很大。|Tā de chuáng hěn dà.|Giường của anh ấy rất lớn.
+或者|周末我游泳或者跑步。|Zhōumò wǒ yóuyǒng huòzhě pǎobù.|Cuối tuần tôi bơi hoặc chạy bộ.
+有时候|我有时候一个人吃晚饭。|Wǒ yǒu shíhou yí gè rén chī wǎnfàn.|Có lúc tôi ăn tối một mình.
+早饭|我七点吃早饭。|Wǒ qī diǎn chī zǎofàn.|Bảy giờ tôi ăn sáng.
+饭|妈妈在家做饭。|Māma zài jiā zuòfàn.|Mẹ nấu cơm ở nhà.
+午饭|我们十二点吃午饭。|Wǒmen shí’èr diǎn chī wǔfàn.|Mười hai giờ chúng tôi ăn trưa.
+晚饭|我们六点半吃晚饭。|Wǒmen liù diǎn bàn chī wǎnfàn.|Sáu rưỡi chúng tôi ăn tối.
+游泳|我姐姐下午游泳。|Wǒ jiějie xiàwǔ yóuyǒng.|Chị tôi bơi vào buổi chiều.
+跑步|我爸爸晚上跑步。|Wǒ bàba wǎnshang pǎobù.|Ba tôi chạy bộ vào buổi tối.
+跑|你跑，我也跑。|Nǐ pǎo, wǒ yě pǎo.|Bạn chạy, tôi cũng chạy.
+能|我今天不能一起吃饭。|Wǒ jīntiān bù néng yìqǐ chīfàn.|Hôm nay tôi không thể cùng ăn cơm.
+说|老师说，明天不上课。|Lǎoshī shuō, míngtiān bú shàngkè.|Thầy giáo nói ngày mai không đi học.
+生活|我在中国的生活很快乐。|Wǒ zài Zhōngguó de shēnghuó hěn kuàilè.|Cuộc sống của tôi ở Trung Quốc rất vui vẻ.
+放心|妈妈，您放心，我很好。|Māma, nín fàngxīn, wǒ hěn hǎo.|Mẹ yên tâm, con rất khỏe.`.split('\n').forEach(l=>{const[k,...r]=l.split('|');EX[k]=r});
+
+return{zh:'你每天几点睡觉',py:'Nǐ měitiān jǐ diǎn shuìjiào',tt:'你每天几点睡觉',ttl:`<ruby>第<rt>Dì</rt></ruby><ruby>3<rt>&nbsp;</rt></ruby><ruby>课<rt>kè</rt></ruby> <ruby>你<rt>Nǐ</rt></ruby><ruby>每<rt>měi</rt></ruby><ruby>天<rt>tiān</rt></ruby><ruby>几<rt>jǐ</rt></ruby><ruby>点<rt>diǎn</rt></ruby><ruby>睡<rt>shuì</rt></ruby><ruby>觉<rt>jiào</rt></ruby>`,vi:'Bài 3: Mỗi ngày bạn đi ngủ lúc mấy giờ?',goals:`
+<li>Hỏi và nói ngày tháng, thứ trong tuần, sinh nhật: 今天几月几号？今天星期几？你的生日是几月几号？</li>
+<li>Hỏi và nói giờ: 现在几点？现在八点半。五点一刻、差五分九点.</li>
+<li>Nói giờ của hành động: 你几点 / 什么时候下课？我中午十一点起床。</li>
+<li>Nói giờ của hoạt động thường ngày: 每天 / 一般 / 有时候 + [giờ] + V (我每天六点半起床。我一般十一点睡觉。)</li>
+<li>Hỏi và nêu lựa chọn giữa hai khả năng: (是) a 还是 b ？ ；a 或者 b.</li>
+<li>Dùng ……的时候 / ……时 để nói mốc thời gian; chào hỏi theo thời điểm trong ngày: 早上好！晚上好！</li>
+<li>Ngữ âm: biến điệu của thanh 3, của 一 và 不.</li>`,V,F,G,GA,GB,GC,RD,RP,LI,S,EX}})();
+DATA['0.2'].PH=phd(`早上好！|zǎoshang hǎo!|chào buổi sáng!
+早上八点|zǎoshang bā diǎn|tám giờ sáng
+明天早上|míngtiān zǎoshang|sáng mai
+现在几点？|xiànzài jǐ diǎn?|bây giờ mấy giờ?
+现在八点|xiànzài bā diǎn|bây giờ là tám giờ
+现在是晚上|xiànzài shì wǎnshang|bây giờ là buổi tối
+晚上好！|wǎnshang hǎo!|chào buổi tối!
+今天晚上|jīntiān wǎnshang|tối nay
+晚上八点|wǎnshang bā diǎn|tám giờ tối
+中午十二点|zhōngwǔ shí’èr diǎn|mười hai giờ trưa
+几点|jǐ diǎn|mấy giờ
+八点十分|bā diǎn shí fēn|tám giờ mười phút
+一点半|yì diǎn bàn|một giờ rưỡi
+两点半|liǎng diǎn bàn|hai giờ rưỡi
+十点半|shí diǎn bàn|mười giờ rưỡi
+在那儿|zài nàr|ở đó
+你那儿|nǐ nàr|chỗ bạn (nơi bạn đang ở)
+那儿的人|nàr de rén|người ở đó
+在那里|zài nàlǐ|ở đó
+那里的老师|nàlǐ de lǎoshī|giáo viên ở đó
+那里有人|nàlǐ yǒu rén|ở đó có người
+12号|shí’èr hào|ngày 12
+几号|jǐ hào|ngày mấy
+一号|yī hào|ngày 1
+一个星期|yí gè xīngqī|một tuần
+星期二|xīngqī’èr|thứ 3
+星期几|xīngqī jǐ|thứ mấy
+明天是星期一。|Míngtiān shì xīngqīyī.|Ngày mai là thứ 2.
+星期一上午|xīngqīyī shàngwǔ|sáng thứ 2
+每个星期一|měi gè xīngqīyī|mỗi thứ 2
+今天九月三十号。|Jīntiān jiǔ yuè sānshí hào.|Hôm nay là ngày 30 tháng 9.
+九月一号|jiǔ yuè yī hào|ngày 1 tháng 9
+九月二十号|jiǔ yuè èrshí hào|ngày 20 tháng 9
+一个月|yí gè yuè|một tháng
+这个月|zhège yuè|tháng này
+十二月|shí’èr yuè|tháng 12
+明天十月一号|míngtiān shí yuè yī hào|ngày mai là ngày 1 tháng 10
+明天星期几|míngtiān xīngqī jǐ|ngày mai thứ mấy
+明天上午|míngtiān shàngwǔ|sáng mai
+来中国三天了|lái Zhōngguó sān tiān le|đến Trung Quốc được ba ngày rồi
+一天|yì tiān|một ngày
+两天|liǎng tiān|hai ngày
+今天几号|jīntiān jǐ hào|hôm nay ngày mấy
+今天星期几|jīntiān xīngqī jǐ|hôm nay thứ mấy
+今天不上课|jīntiān bú shàngkè|hôm nay không đi học
+我的生日|wǒ de shēngrì|sinh nhật của tôi
+生日快乐|shēngrì kuàilè|sinh nhật vui vẻ
+明天是我的生日|míngtiān shì wǒ de shēngrì|ngày mai là sinh nhật của tôi
+今天中午|jīntiān zhōngwǔ|trưa nay
+昨天中午|zuótiān zhōngwǔ|trưa hôm qua
+中午吃饭|zhōngwǔ chīfàn|buổi trưa ăn cơm
+上午|shàngwǔ|buổi sáng
+中午|zhōngwǔ|buổi trưa
+下午|xiàwǔ|buổi chiều
+上午有课|shàngwǔ yǒu kè|buổi sáng có tiết
+上午八点|shàngwǔ bā diǎn|tám giờ sáng
+今天上午|jīntiān shàngwǔ|sáng nay
+下午上课|xiàwǔ shàngkè|buổi chiều đi học
+下午三点|xiàwǔ sān diǎn|ba giờ chiều
+明天下午|míngtiān xiàwǔ|chiều mai
+吃饭|chīfàn|ăn cơm
+吃什么|chī shénme|ăn gì
+不吃|bù chī|không ăn
+吃蛋糕|chī dàngāo|ăn bánh bông lan
+生日蛋糕|shēngrì dàngāo|bánh sinh nhật
+一个蛋糕|yí gè dàngāo|một cái bánh
+早上还是晚上|zǎoshang háishi wǎnshang|buổi sáng hay buổi tối
+上午还是下午|shàngwǔ háishi xiàwǔ|buổi sáng hay buổi chiều
+你是学生还是老师|nǐ shì xuésheng háishi lǎoshī|bạn là học sinh hay giáo viên
+中国的国庆节|Zhōngguó de Guóqìng Jié|Lễ Quốc Khánh của Trung Quốc
+国庆节快乐|Guóqìng Jié kuàilè|chúc mừng Quốc Khánh
+国庆节是十月一号|Guóqìng Jié shì shí yuè yī hào|Quốc Khánh là ngày 1 tháng 10
+春节|Chūn Jié|Tết Nguyên Đán
+中秋节|Zhōngqiū Jié|Tết Trung Thu
+国庆节|Guóqìng Jié|Lễ Quốc Khánh
+上专业课|shàng zhuānyè kè|học môn chuyên ngành
+今天上课|jīntiān shàngkè|hôm nay đi học
+上午上课|shàngwǔ shàngkè|buổi sáng đi học
+汉语课|Hànyǔ kè|tiết tiếng Trung
+有课|yǒu kè|có tiết
+专业课|zhuānyè kè|môn chuyên ngành
+几点下课|jǐ diǎn xiàkè|mấy giờ tan lớp
+下课了|xiàkè le|tan lớp rồi
+十二点下课|shí’èr diǎn xiàkè|mười hai giờ tan lớp
+太好了|tài hǎo le|tuyệt quá
+太高兴了|tài gāoxìng le|vui quá
+不太好|bú tài hǎo|không tốt lắm
+一起学习|yìqǐ xuéxí|cùng nhau học
+一起吃饭|yìqǐ chīfàn|cùng nhau ăn cơm
+一起上课|yìqǐ shàngkè|cùng nhau đi học
+给你过生日|gěi nǐ guò shēngrì|tổ chức sinh nhật cho bạn
+给我|gěi wǒ|cho tôi
+给他们|gěi tāmen|cho họ
+过生日|guò shēngrì|đón sinh nhật
+过节|guò jié|đón lễ
+过年|guò nián|đón Tết
+祝你快乐|zhù nǐ kuàilè|chúc bạn vui vẻ
+祝你们快乐|zhù nǐmen kuàilè|chúc các bạn vui vẻ
+祝你生日快乐|zhù nǐ shēngrì kuàilè|chúc bạn sinh nhật vui vẻ
+很快乐|hěn kuàilè|rất vui vẻ
+快乐的一天|kuàilè de yì tiān|một ngày vui vẻ
+没有人|méiyǒu rén|không có người
+没有课|méiyǒu kè|không có tiết học
+没有朋友|méiyǒu péngyou|không có bạn
+每天上课|měitiān shàngkè|mỗi ngày đi học
+每天吃饭|měitiān chīfàn|mỗi ngày ăn cơm
+每天起床|měitiān qǐchuáng|mỗi ngày thức dậy
+每个月|měi gè yuè|mỗi tháng
+每年|měi nián|mỗi năm
+每个星期|měi gè xīngqī|mỗi tuần
+睡午觉|shuì wǔjiào|ngủ trưa
+睡一觉|shuì yí jiào|ngủ một giấc
+几点睡觉|jǐ diǎn shuìjiào|mấy giờ đi ngủ
+几点睡|jǐ diǎn shuì|mấy giờ ngủ
+不睡|bú shuì|không ngủ
+睡吧|shuì ba|ngủ đi
+一般八点上课|yìbān bā diǎn shàngkè|thường tám giờ vào học
+一般几点起床|yìbān jǐ diǎn qǐchuáng|thường mấy giờ thức dậy
+一般不吃早饭|yìbān bù chī zǎofàn|thường không ăn sáng
+周末不上课|zhōumò bú shàngkè|cuối tuần không đi học
+这个周末|zhège zhōumò|cuối tuần này
+每个周末|měi gè zhōumò|mỗi cuối tuần
+上课的时候|shàngkè de shíhou|lúc đi học
+什么时候|shénme shíhou|lúc nào
+吃饭的时候|chīfàn de shíhou|lúc ăn cơm
+上课时|shàngkè shí|lúc đi học
+吃饭时|chīfàn shí|lúc ăn cơm
+睡觉时|shuìjiào shí|lúc đi ngủ
+那你呢？|nà nǐ ne?|vậy còn bạn?
+那明天呢？|nà míngtiān ne?|vậy ngày mai thì sao?
+那好吧|nà hǎo ba|vậy thì được
+几点起床|jǐ diǎn qǐchuáng|mấy giờ thức dậy
+起床了|qǐchuáng le|dậy rồi
+不起床|bù qǐchuáng|không dậy
+早起|zǎo qǐ|dậy sớm
+七点起|qī diǎn qǐ|bảy giờ dậy
+几点起|jǐ diǎn qǐ|mấy giờ dậy
+一张床|yì zhāng chuáng|một cái giường
+我的床|wǒ de chuáng|giường của tôi
+两张床|liǎng zhāng chuáng|hai cái giường
+今天或者明天|jīntiān huòzhě míngtiān|hôm nay hoặc ngày mai
+上午或者下午|shàngwǔ huòzhě xiàwǔ|buổi sáng hoặc buổi chiều
+星期一或者星期二|xīngqīyī huòzhě xīngqī’èr|thứ 2 hoặc thứ 3
+有时候上课|yǒu shíhou shàngkè|có lúc đi học
+有时候不上课|yǒu shíhou bú shàngkè|có lúc không đi học
+有时候吃早饭|yǒu shíhou chī zǎofàn|có lúc ăn sáng
+吃早饭|chī zǎofàn|ăn sáng
+不吃早饭|bù chī zǎofàn|không ăn sáng
+早饭和午饭|zǎofàn hé wǔfàn|bữa sáng và bữa trưa
+做饭|zuòfàn|nấu cơm
+不吃饭|bù chīfàn|không ăn cơm
+吃午饭|chī wǔfàn|ăn trưa
+在公司吃午饭|zài gōngsī chī wǔfàn|ăn trưa ở công ty
+午饭和晚饭|wǔfàn hé wǎnfàn|bữa trưa và bữa tối
+吃晚饭|chī wǎnfàn|ăn tối
+做晚饭|zuò wǎnfàn|nấu bữa tối
+在家吃晚饭|zài jiā chī wǎnfàn|ăn tối ở nhà
+每天游泳|měitiān yóuyǒng|mỗi ngày bơi
+不游泳|bù yóuyǒng|không bơi
+一起游泳|yìqǐ yóuyǒng|cùng nhau bơi
+跑一个小时步|pǎo yí gè xiǎoshí bù|chạy bộ một tiếng
+每天跑步|měitiān pǎobù|mỗi ngày chạy bộ
+一起跑步|yìqǐ pǎobù|cùng nhau chạy bộ
+跑步|pǎobù|chạy bộ
+不跑|bù pǎo|không chạy
+一起跑|yìqǐ pǎo|cùng nhau chạy
+不能|bù néng|không thể
+不能上课|bù néng shàngkè|không thể đi học
+能说汉语|néng shuō Hànyǔ|có thể nói tiếng Trung
+说一说|shuō yi shuō|nói thử một chút
+说汉语|shuō Hànyǔ|nói tiếng Trung
+不说|bù shuō|không nói
+我的生活|wǒ de shēnghuó|cuộc sống của tôi
+生活很好|shēnghuó hěn hǎo|cuộc sống rất tốt
+生活很快乐|shēnghuó hěn kuàilè|cuộc sống rất vui vẻ
+请放心吧！|Qǐng fàngxīn ba!|xin hãy yên tâm!
+放心吧|fàngxīn ba|yên tâm đi
+不放心|bú fàngxīn|không yên tâm`);
 DATA['2.2']=(()=>{
 const V=`1|肚子|dùzi|danh.|bụng|肚子饿；肚子疼；拉肚子
 2|疼|téng|tính.|đau|肚子疼；头疼；不太疼
